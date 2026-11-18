@@ -18,3 +18,11 @@ nav { order: 1; width: 100%; }
 @media (min-width: 1200px) {
   .hero, .detail { gap: 48px; }
 }
+@media (min-width: 768px) {
+  .footer-grid { grid-template-columns: 1.3fr 1fr 1fr 1.2fr; }
+  .notes { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .map-block { grid-template-columns: 1fr 1.6fr; }
+  .mast nav { gap: 16px; }
+}
+.catalog-tools { display: grid; gap: 8px; margin-top: 16px; }
+.catalog-layout fieldset { position: static; }

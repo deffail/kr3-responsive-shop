@@ -10,6 +10,7 @@
 </script>
 <script defer src="js/main.js">
 </script>
+<script defer src="js/collection.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">К содержанию</a>
@@ -20,8 +21,10 @@
 <nav aria-label="Основная навигация">
 <a href="index.html" aria-current="page">Главная</a>
 <a href="catalog.html">Каталог</a>
+<a href="about.html">О нас</a>
 <a href="contacts.html">Контакты</a>
 </nav>
+<a class="cart-link" href="cart.html">Корзина <span data-count>0</span></a>
 <a class="reserve" href="order.html">Заявка ↗</a>
 </div>
 </header>
@@ -62,7 +65,7 @@
 <b>1 800 ₽</b>
 </div>
 </a>
-<button type="button" class="product-card__button quick" data-product="Прилив">Быстрый заказ</button>
+<button type="button" class="product-card__button quick" data-product="Прилив">Быстрый заказ</button><div class="actions"><button class="quick" data-add="0">В корзину</button><button class="quick" data-fav="0" aria-pressed="false">В избранное</button></div>
 </article>
 <article class="product-card" data-format="A4">
 <a href="product-2.html">
@@ -76,7 +79,7 @@
 <b>1 200 ₽</b>
 </div>
 </a>
-<button type="button" class="product-card__button quick" data-product="Арка">Быстрый заказ</button>
+<button type="button" class="product-card__button quick" data-product="Арка">Быстрый заказ</button><div class="actions"><button class="quick" data-add="1">В корзину</button><button class="quick" data-fav="1" aria-pressed="false">В избранное</button></div>
 </article>
 <article class="product-card" data-format="A3">
 <a href="product-3.html">
@@ -90,7 +93,7 @@
 <b>1 800 ₽</b>
 </div>
 </a>
-<button type="button" class="product-card__button quick" data-product="Орбита">Быстрый заказ</button>
+<button type="button" class="product-card__button quick" data-product="Орбита">Быстрый заказ</button><div class="actions"><button class="quick" data-add="2">В корзину</button><button class="quick" data-fav="2" aria-pressed="false">В избранное</button></div>
 </article>
 <article class="product-card" data-format="A4">
 <a href="product-4.html">
@@ -104,7 +107,7 @@
 <b>1 200 ₽</b>
 </div>
 </a>
-<button type="button" class="product-card__button quick" data-product="Каскад">Быстрый заказ</button>
+<button type="button" class="product-card__button quick" data-product="Каскад">Быстрый заказ</button><div class="actions"><button class="quick" data-add="3">В корзину</button><button class="quick" data-fav="3" aria-pressed="false">В избранное</button></div>
 </article>
 </div>
 </section>
@@ -125,14 +128,8 @@
 </section>
 <p id="success-message" role="status">
 </p>
-</main>
-<footer>
-<div class="wrap foot">
-<b>Оттиск</b>
-<span>Студия тиражной графики</span>
-<a href="#top">Наверх ↑</a>
-</div>
-</footer>
+<section class="studio-strip"><div><small>О МАСТЕРСКОЙ</small><h2>От линии до отпечатка</h2><p>Как волны, арки и кольца превратились в шесть постеров первой серии.</p></div><a href="about.html">Знакомьтесь с «Оттиском» →</a></section></main>
+<footer><div class="wrap"><div class="footer-grid"><div><a class="brand" href="index.html">◉ Оттиск</a><p>Авторская графика, бумага и цвет.<br>Московская студия ризографии.</p></div><div><h2>Магазин</h2><a href="catalog.html">Каталог постеров</a><a href="about.html">О студии</a><a href="account.html">Личный кабинет</a></div><div><h2>Покупателям</h2><a href="service.html">Доставка и оплата</a><a href="service.html#returns">Обмен и возврат</a><a href="contacts.html#feedback">Задать вопрос</a></div><div><h2>Мастерская</h2><a href="about.html#map">Москва, Манежная площадь, 1 ↗</a><span>Вт–сб, 12:00–19:00</span><a href="contacts.html">Контакты</a></div></div><div class="footer-base"><span>© 2026 Студия «Оттиск». Все права защищены.</span><a href="#top">Наверх ↑</a></div></div></footer>
 <dialog
       class="order-dialog"
       id="order-dialog"
