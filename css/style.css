@@ -91,3 +91,23 @@ footer { background: #26271f; color: #faf7ed; margin-top: 36px; }
 .related a { display: inline-flex; align-items: center; gap: 14px; margin-top: 16px; }
 .related img { width: 110px; }
 .basket-row { border-bottom: 1px solid var(--line); padding-block: 16px; }
+.contact-lines { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font-style: normal; }
+.contact-lines a { display: inline-flex; align-items: center; min-height: 44px; }
+.back-top {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--paper);
+  border-radius: 50%;
+  font-size: 24px;
+  text-decoration: none;
+  box-shadow: 0 2px 8px #26271f33;
+}
+.back-top:hover { background: var(--accent); }

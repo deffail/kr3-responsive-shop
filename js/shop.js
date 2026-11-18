@@ -50,3 +50,14 @@ if (checkout) {
   updateTotal();
 }
 
+
+const backTop = document.querySelector(".back-top");
+function updateBackTop() {
+  const footerTop = document.querySelector(".footer-base").getBoundingClientRect().top;
+  backTop.hidden = window.scrollY < 240 || footerTop < window.innerHeight;
+}
+window.addEventListener("scroll", updateBackTop, { passive: true });
+window.addEventListener("resize", updateBackTop);
+window.addEventListener("pageshow", updateBackTop);
+updateBackTop();
+
