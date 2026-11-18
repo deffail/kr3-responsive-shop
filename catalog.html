@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Каталог товаров учебного интернет-магазина."
+    />
+    <title>Каталог товаров — Учебный интернет-магазин</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Учебный интернет-магазин" />
+    <meta
+      property="og:description"
+      content="Учебный frontend-проект интернет-магазина."
+    />
+    <meta
+      property="og:image"
+      content="https://deffail.github.io/kr1-html-css-shop/images/preview.jpg"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__logo" href="index.html">ShopProject</a>
+
+        <nav class="site-nav" aria-label="Основная навигация">
+          <ul class="site-nav__list">
+            <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+            <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html">Каталог</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts">Обратная связь</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a class="breadcrumbs__link" href="index.html">Главная</a>
+        <span class="breadcrumbs__current">Каталог</span>
+      </nav>
+
+      <section class="section">
+        <h1>Каталог товаров</h1>
+        <p>
+          На этой странице представлен учебный каталог товаров. Добавлены блок
+          фильтров и сетка карточек. В дальнейшем здесь появятся сортировка и
+          более подробные карточки.
+        </p>
+      </section>
+
+      <section class="catalog-layout" aria-label="Товары и фильтры">
+        <aside class="catalog-filters">
+          <h2 class="catalog-filters__title">Фильтры</h2>
+          <p class="catalog-filters__note">Выберите категорию и диапазон цен.</p>
+
+          <form class="catalog-filters__form" action="#" method="get">
+            <fieldset class="catalog-filters__group">
+              <legend class="catalog-filters__legend">Категория</legend>
+
+              <label class="catalog-filters__label">
+                <input type="checkbox" name="category" value="all" />
+                Все товары
+              </label>
+
+              <label class="catalog-filters__label">
+                <input type="checkbox" name="category" value="popular" />
+                Популярные
+              </label>
+
+              <label class="catalog-filters__label">
+                <input type="checkbox" name="category" value="new" />
+                Новинки
+              </label>
+            </fieldset>
+
+            <fieldset class="catalog-filters__group">
+              <legend class="catalog-filters__legend">Цена</legend>
+
+              <label class="catalog-filters__label" for="price-from">От</label>
+              <input class="catalog-filters__input"
+                id="price-from"
+                name="price-from"
+                type="number"
+                min="0"
+                placeholder="0"
+              />
+
+              <label class="catalog-filters__label" for="price-to">До</label>
+              <input class="catalog-filters__input"
+                id="price-to"
+                name="price-to"
+                type="number"
+                min="0"
+                placeholder="5000"
+              />
+            </fieldset>
+
+            <button class="button button--primary" type="submit">Применить</button>
+          </form>
+        </aside>
+
+        <section class="catalog-products">
+          <h2>Список товаров</h2>
+
+          <div class="products-grid">
+            <article class="product-card product-card--featured">
+              <span class="product-card__badge">Популярный</span>
+              <h3 class="product-card__title">Товар 1</h3>
+              <p class="product-card__description">
+                Краткое описание учебного товара.
+              </p>
+              <p class="product-card__price">Цена: 1000 руб.</p>
+              <a class="button button--primary product-card__button" href="index.html#popular">Подробнее</a>
+            </article>
+
+            <article class="product-card product-card--discount">
+              <span class="product-card__badge">Скидка</span>
+              <h3 class="product-card__title">Товар 2</h3>
+              <p class="product-card__description">
+                Краткое описание учебного товара.
+              </p>
+              <p class="product-card__price">Цена: <del class="product-card__old-price">1800 руб.</del> 1500 руб.</p>
+              <a class="button button--primary product-card__button" href="index.html#popular">Подробнее</a>
+            </article>
+
+            <article class="product-card product-card--new">
+              <span class="product-card__badge">Новинка</span>
+              <h3 class="product-card__title">Товар 3</h3>
+              <p class="product-card__description">
+                Краткое описание учебного товара.
+              </p>
+              <p class="product-card__price">Цена: 2000 руб.</p>
+              <a class="button button--primary product-card__button" href="index.html#popular">Подробнее</a>
+            </article>
+          </div>
+
+      <section class="comparison catalog-products__comparison" id="comparison" aria-labelledby="comparison-title">
+        <h2 class="section__title" id="comparison-title">Сравнение товаров</h2>
+        <div class="comparison__wrapper">
+          <table class="comparison__table">
+            <caption class="comparison__caption">Учебные характеристики товаров для сравнения</caption>
+            <thead>
+              <tr>
+                <th class="comparison__heading" scope="col">Характеристика</th>
+                <th class="comparison__heading" scope="col">Товар 1</th>
+                <th class="comparison__heading" scope="col">Товар 2</th>
+                <th class="comparison__heading" scope="col">Товар 3</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th class="comparison__heading" scope="row">Цена</th>
+                <td class="comparison__cell">1000 руб.</td>
+                <td class="comparison__cell">1500 руб. вместо 1800 руб.</td>
+                <td class="comparison__cell">2000 руб.</td>
+              </tr>
+              <tr>
+                <th class="comparison__heading" scope="row">Категория</th>
+                <td class="comparison__cell">Популярный</td>
+                <td class="comparison__cell">Со скидкой</td>
+                <td class="comparison__cell">Новинка</td>
+              </tr>
+              <tr>
+                <th class="comparison__heading" scope="row">Материал</th>
+                <td class="comparison__cell">Пластик</td>
+                <td class="comparison__cell">Металл</td>
+                <td class="comparison__cell">Металл и пластик</td>
+              </tr>
+              <tr>
+                <th class="comparison__heading" scope="row">Вес</th>
+                <td class="comparison__cell">200 г</td>
+                <td class="comparison__cell">350 г</td>
+                <td class="comparison__cell">400 г</td>
+              </tr>
+              <tr>
+                <th class="comparison__heading" scope="row">Гарантия</th>
+                <td class="comparison__cell">6 месяцев</td>
+                <td class="comparison__cell">12 месяцев</td>
+                <td class="comparison__cell">24 месяца</td>
+              </tr>
+              <tr>
+                <th class="comparison__heading" scope="row">Комплектация</th>
+                <td class="comparison__cell">Товар, инструкция</td>
+                <td class="comparison__cell">Товар, инструкция, чехол</td>
+                <td class="comparison__cell">Товар, инструкция, чехол, подставка</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Учебный проект. Все права защищены.</p>
+      <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+    </footer>
+  </body>
+</html>
