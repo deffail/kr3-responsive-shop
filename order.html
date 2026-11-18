@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оформление заявки — Оттиск</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script defer src="js/shop.js">
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">К содержанию</a>
+<header>
+<div class="wrap mast">
+<a href="index.html" class="brand">
+<i aria-hidden="true">◉</i> Оттиск</a>
+<nav aria-label="Основная навигация">
+<a href="index.html">Главная</a>
+<a href="catalog.html">Каталог</a>
+<a href="contacts.html">Контакты</a>
+</nav>
+<a class="reserve" href="order.html">Заявка ↗</a>
+</div>
+</header>
+<main class="wrap" id="main">
+<small>ЗАКАЗ ПОСТЕРА</small>
+<h1>Ваша заявка</h1>
+<p>Выберите лист и укажите контакт для связи. Это учебная форма без отправки данных.</p>
+<form class="checkout" id="checkout">
+<label>Постер<select name="print">
+<option value="1" data-price="1800">Прилив · A3 · 1 800 ₽</option>
+<option value="2" data-price="1200">Арка · A4 · 1 200 ₽</option>
+<option value="3" data-price="1800">Орбита · A3 · 1 800 ₽</option>
+<option value="4" data-price="1200">Каскад · A4 · 1 200 ₽</option>
+<option value="5" data-price="1800">Дюна · A3 · 1 800 ₽</option>
+<option value="6" data-price="1200">Эхо · A4 · 1 200 ₽</option>
+</select>
+</label>
+<label>Количество<input type="number" name="qty" value="1" min="1" max="20" required>
+</label>
+<label>Имя<input name="name" autocomplete="given-name" required pattern=".*[^ ].*" maxlength="80">
+</label>
+<label>Электронная почта<input type="email" name="email" autocomplete="email" required>
+</label>
+<label class="wide">Комментарий к заказу<textarea name="comment" rows="3">
+</textarea>
+</label>
+<strong id="total">
+</strong>
+<button class="button">Оформить заявку</button>
+</form>
+<p role="status" id="receipt">
+</p>
+</main>
+<footer>
+<div class="wrap foot">
+<b>Оттиск</b>
+<span>Студия тиражной графики</span>
+<a href="#top">Наверх ↑</a>
+</div>
+</footer>
+</body>
+</html>

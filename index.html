@@ -1,164 +1,139 @@
 <!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Учебный интернет-магазин</title>
-    <link rel="stylesheet" href="css/style.css" />
-    <script src="js/main.js" defer></script>
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Учебный интернет-магазин" />
-    <meta
-      property="og:description"
-      content="Учебный frontend-проект интернет-магазина."
-    />
-    <meta
-      property="og:image"
-      content="https://deffail.github.io/kr1-html-css-shop/images/preview.jpg"
-    />
-  </head>
-  <body class="page" id="top">
-    <header class="site-header">
-      <div class="site-header__inner">
-        <a class="site-header__logo" href="#top">ShopProject</a>
-        <nav class="site-nav" aria-label="Основная навигация">
-          <ul class="site-nav__list">
-            <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="index.html">Главная</a></li>
-            <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-            <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
-            <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
-            <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
-            <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts">Обратная связь</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
-    <main>
-      <section class="hero">
-        <h1>Учебный интернет-магазин</h1>
-        <p>
-          Это стартовая страница учебного frontend-проекта. В дальнейшем на её
-          основе будет разработан многостраничный сайт интернет-магазина или
-          каталога услуг.
-        </p>
-        <a class="button button--primary" href="#popular">Перейти к товарам</a>
-      </section>
-      <section class="section" id="advantages">
-        <h2 class="section__title">Преимущества проекта</h2>
-
-        <ul class="advantages-list">
-          <li>понятная HTML-структура;</li>
-          <li>семантические блоки страницы;</li>
-          <li>подключение внешнего CSS-файла;</li>
-          <li>подготовка к разработке многостраничного сайта.</li>
-        </ul>
-      </section>
-      <section class="section" id="popular">
-        <h2 class="section__title">Популярные товары</h2>
-        <p class="success-message" id="success-message" role="status" aria-live="polite" aria-atomic="true"></p>
-
-        <div class="products-grid">
-          <article class="product-card product-card--featured">
-            <span class="product-card__badge">Популярный</span>
-            <h3 class="product-card__title">Товар 1</h3>
-            <p class="product-card__description">
-              Краткое описание учебного товара.
-            </p>
-            <p class="product-card__price">Цена: 1000 руб.</p>
-            <button
-              class="button button--primary product-card__button"
-              type="button"
-              data-product="Товар 1"
-            >
-              Заказать
-            </button>
-          </article>
-
-          <article class="product-card product-card--discount">
-            <span class="product-card__badge">Скидка</span>
-            <h3 class="product-card__title">Товар 2</h3>
-            <p class="product-card__description">
-              Краткое описание учебного товара.
-            </p>
-            <p class="product-card__price">Цена: <del class="product-card__old-price">1800 руб.</del> 1500 руб.</p>
-            <button
-              class="button button--primary product-card__button"
-              type="button"
-              data-product="Товар 2"
-            >
-              Заказать
-            </button>
-          </article>
-
-          <article class="product-card product-card--new">
-            <span class="product-card__badge">Новинка</span>
-            <h3 class="product-card__title">Товар 3</h3>
-            <p class="product-card__description">
-              Краткое описание учебного товара.
-            </p>
-            <p class="product-card__price">Цена: 2000 руб.</p>
-            <button
-              class="button button--primary product-card__button"
-              type="button"
-              data-product="Товар 3"
-            >
-              Заказать
-            </button>
-          </article>
-        </div>
-      </section>
-      <section class="section faq" id="faq" aria-labelledby="faq-title">
-        <h2 class="section__title" id="faq-title">Часто задаваемые вопросы</h2>
-        <details class="faq__item">
-          <summary class="faq__question">Как оформить заявку?</summary>
-          <p class="faq__answer">Нажмите «Заказать» в карточке товара и заполните форму в открывшемся окне.</p>
-        </details>
-        <details class="faq__item">
-          <summary class="faq__question">Можно ли купить товар на этом сайте?</summary>
-          <p class="faq__answer">Это учебный проект. Оплата и настоящая отправка заявок не подключены.</p>
-        </details>
-        <details class="faq__item">
-          <summary class="faq__question">Где сравнить характеристики товаров?</summary>
-          <p class="faq__answer">В каталоге есть <a href="catalog.html#comparison">таблица сравнения</a> с учебными характеристиками трёх товаров.</p>
-        </details>
-      </section>
-
-      <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
-        <h2 class="section__title" id="reviews-title">Отзывы</h2>
-        <p class="reviews__note">Учебные примеры отзывов, не реальные отзывы покупателей.</p>
-        <div class="reviews__list">
-          <article class="review">
-            <h3 class="review__author">Анна</h3>
-            <p class="review__rating">Оценка: 5 из 5</p>
-            <blockquote class="review__text">Удобно сравнивать товары в таблице: все характеристики находятся рядом.</blockquote>
-          </article>
-          <article class="review">
-            <h3 class="review__author">Иван</h3>
-            <p class="review__rating">Оценка: 4 из 5</p>
-            <blockquote class="review__text">Форма заказа понятная, а ответы на частые вопросы легко найти.</blockquote>
-          </article>
-          <article class="review">
-            <h3 class="review__author">Мария</h3>
-            <p class="review__rating">Оценка: 5 из 5</p>
-            <blockquote class="review__text">Метки на карточках помогают сразу заметить новинку и товар со скидкой.</blockquote>
-          </article>
-        </div>
-      </section>
-
-      <aside class="aside-info">
-        <h2>Информация для студентов</h2>
-        <p>
-          На следующих практических занятиях этот проект будет расширяться:
-          появятся формы, модальное окно, дополнительные страницы, Flex/Grid,
-          БЭМ-структура и адаптивная версия сайта.
-        </p>
-      </aside>
-    </main>
-    <footer class="site-footer" id="contacts">
-      <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-      <p>Дисциплина: Фронтенд и бэкенд разработка</p>
-    </footer>
-    <dialog
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ризографические постеры — Оттиск</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script defer src="js/shop.js">
+</script>
+<script defer src="js/main.js">
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">К содержанию</a>
+<header>
+<div class="wrap mast">
+<a href="index.html" class="brand">
+<i aria-hidden="true">◉</i> Оттиск</a>
+<nav aria-label="Основная навигация">
+<a href="index.html" aria-current="page">Главная</a>
+<a href="catalog.html">Каталог</a>
+<a href="contacts.html">Контакты</a>
+</nav>
+<a class="reserve" href="order.html">Заявка ↗</a>
+</div>
+</header>
+<main class="wrap" id="main">
+<section class="hero">
+<div class="intro">
+<small>СТУДИЯ ТИРАЖНОЙ ГРАФИКИ</small>
+<h1>Искусство<br>
+<em>малым</em>
+<br>тиражом.</h1>
+<p>Авторские постеры, напечатанные на ризографе. Шесть листов о ритме, цвете и движении.</p>
+<a class="button" href="catalog.html">Смотреть каталог ↗</a>
+</div>
+<figure>
+<picture>
+<source type="image/webp" srcset="images/studio-480.webp 480w, images/studio-800.webp 800w, images/studio-1200.webp 1200w" sizes="(min-width: 1280px) 691px, (min-width: 768px) 55vw, 100vw">
+<img src="images/studio.jpg" width="800" height="573" alt="Постеры «Прилив» и «Арка» из первой серии" fetchpriority="high">
+</picture>
+<figcaption>Серия 01 <span>«Форма и ритм»</span>
+</figcaption>
+</figure>
+</section>
+<section id="popular">
+<div class="heading">
+<h2>Избранные листы</h2>
+<a href="catalog.html">Весь каталог →</a>
+</div>
+<div class="products-grid">
+<article class="product-card" data-format="A3">
+<a href="product.html">
+<picture>
+<source type="image/webp" srcset="images/0-480.webp 480w, images/0-800.webp 800w, images/0-1200.webp 1200w" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 768px) 46vw, calc(100vw - 40px)">
+<img src="images/0.jpg" width="800" height="600" alt="Синие волны и киноварное солнце на тёплой бумаге." loading="lazy">
+</picture>
+<small>ЛИСТ 01 / 06 · A3</small>
+<div class="card-line">
+<h3>Прилив</h3>
+<b>1 800 ₽</b>
+</div>
+</a>
+<button type="button" class="product-card__button quick" data-product="Прилив">Быстрый заказ</button>
+</article>
+<article class="product-card" data-format="A4">
+<a href="product-2.html">
+<picture>
+<source type="image/webp" srcset="images/1-480.webp 480w, images/1-800.webp 800w, images/1-1200.webp 1200w" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 768px) 46vw, calc(100vw - 40px)">
+<img src="images/1.jpg" width="800" height="600" alt="Терракотовые арки на персиковом фоне." loading="lazy">
+</picture>
+<small>ЛИСТ 02 / 06 · A4</small>
+<div class="card-line">
+<h3>Арка</h3>
+<b>1 200 ₽</b>
+</div>
+</a>
+<button type="button" class="product-card__button quick" data-product="Арка">Быстрый заказ</button>
+</article>
+<article class="product-card" data-format="A3">
+<a href="product-3.html">
+<picture>
+<source type="image/webp" srcset="images/2-480.webp 480w, images/2-800.webp 800w, images/2-1200.webp 1200w" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 768px) 46vw, calc(100vw - 40px)">
+<img src="images/2.jpg" width="800" height="600" alt="Кобальтовые кольца на охристом поле." loading="lazy">
+</picture>
+<small>ЛИСТ 03 / 06 · A3</small>
+<div class="card-line">
+<h3>Орбита</h3>
+<b>1 800 ₽</b>
+</div>
+</a>
+<button type="button" class="product-card__button quick" data-product="Орбита">Быстрый заказ</button>
+</article>
+<article class="product-card" data-format="A4">
+<a href="product-4.html">
+<picture>
+<source type="image/webp" srcset="images/3-480.webp 480w, images/3-800.webp 800w, images/3-1200.webp 1200w" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 768px) 46vw, calc(100vw - 40px)">
+<img src="images/3.jpg" width="800" height="600" alt="Зелёные кольца на фисташковой бумаге." loading="lazy">
+</picture>
+<small>ЛИСТ 04 / 06 · A4</small>
+<div class="card-line">
+<h3>Каскад</h3>
+<b>1 200 ₽</b>
+</div>
+</a>
+<button type="button" class="product-card__button quick" data-product="Каскад">Быстрый заказ</button>
+</article>
+</div>
+</section>
+<section>
+<h2>О постерах</h2>
+<details>
+<summary>Как выбрать формат?</summary>
+<p>A4 подойдёт для полки или рабочего стола. Лист A3 крупнее вдвое по площади.</p>
+</details>
+<details>
+<summary>Входит ли рама в заказ?</summary>
+<p>В стоимость входит только отпечаток. Размер указан на странице каждого листа.</p>
+</details>
+<details>
+<summary>Почему слои цвета немного смещены?</summary>
+<p>Каждый цвет печатается отдельным проходом. Небольшое смещение слоёв придаёт каждому листу свой характер.</p>
+</details>
+</section>
+<p id="success-message" role="status">
+</p>
+</main>
+<footer>
+<div class="wrap foot">
+<b>Оттиск</b>
+<span>Студия тиражной графики</span>
+<a href="#top">Наверх ↑</a>
+</div>
+</footer>
+<dialog
       class="order-dialog"
       id="order-dialog"
       aria-labelledby="order-dialog-title"
@@ -167,12 +142,14 @@
       <header class="order-dialog__header">
         <div>
           <h2 class="order-dialog__title" id="order-dialog-title">Оформление заявки</h2>
-          <p class="order-dialog__product" id="order-product-label"></p>
+          <p class="order-dialog__product" id="order-product-label">
+</p>
         </div>
         <button class="button order-dialog__close" type="button" id="close-order-icon" aria-label="Закрыть окно заказа">&times;</button>
       </header>
       <p class="order-dialog__note" id="order-dialog-note">Учебная форма: данные никуда не отправляются. Обязательные поля отмечены звёздочкой (*).</p>
-      <p class="order-form__summary" id="order-errors" role="alert" aria-atomic="true"></p>
+      <p class="order-form__summary" id="order-errors" role="alert" aria-atomic="true">
+</p>
 
       <form
         class="order-form"
@@ -184,7 +161,8 @@
         <input id="selected-product" name="selected-product" type="hidden" />
 
         <div class="order-form__field">
-          <label class="order-form__label" for="order-name">Имя <span aria-hidden="true">*</span></label>
+          <label class="order-form__label" for="order-name">Имя <span aria-hidden="true">*</span>
+</label>
           <input class="order-form__input"
             id="order-name"
             aria-describedby="order-name-error"
@@ -195,11 +173,13 @@
             autocomplete="given-name"
             required
           />
-          <span class="order-form__error" id="order-name-error"></span>
+          <span class="order-form__error" id="order-name-error">
+</span>
         </div>
 
         <div class="order-form__field">
-          <label class="order-form__label" for="order-email">E-mail <span aria-hidden="true">*</span></label>
+          <label class="order-form__label" for="order-email">E-mail <span aria-hidden="true">*</span>
+</label>
           <input class="order-form__input"
             id="order-email"
             aria-describedby="order-email-error"
@@ -209,11 +189,13 @@
             autocomplete="email"
             required
           />
-          <span class="order-form__error" id="order-email-error"></span>
+          <span class="order-form__error" id="order-email-error">
+</span>
         </div>
 
         <div class="order-form__field">
-          <label class="order-form__label" for="order-phone">Телефон <span aria-hidden="true">*</span></label>
+          <label class="order-form__label" for="order-phone">Телефон <span aria-hidden="true">*</span>
+</label>
           <input class="order-form__input"
             id="order-phone"
             aria-describedby="order-phone-hint order-phone-error"
@@ -225,7 +207,8 @@
             pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
             required
           />
-          <span class="order-form__error" id="order-phone-error"></span>
+          <span class="order-form__error" id="order-phone-error">
+</span>
           <small class="order-form__hint" id="order-phone-hint">Формат: +7 (900) 000-00-00</small>
         </div>
 
@@ -235,7 +218,8 @@
         </div>
 
         <div class="order-form__field">
-          <label class="order-form__label" for="order-topic">Тема заявки <span aria-hidden="true">*</span></label>
+          <label class="order-form__label" for="order-topic">Тема заявки <span aria-hidden="true">*</span>
+</label>
           <select class="order-form__select" id="order-topic"
             aria-describedby="order-topic-error" name="topic" required>
             <option value="">Выберите тему</option>
@@ -243,7 +227,8 @@
             <option value="consultation">Консультация</option>
             <option value="delivery">Доставка</option>
           </select>
-          <span class="order-form__error" id="order-topic-error"></span>
+          <span class="order-form__error" id="order-topic-error">
+</span>
         </div>
 
         <div class="order-form__field order-form__field--wide">
@@ -253,7 +238,8 @@
             name="comment"
             rows="4"
             placeholder="Укажите дополнительную информацию"
-          ></textarea>
+          >
+</textarea>
         </div>
 
         <div class="order-form__field order-form__field--checkbox">
@@ -267,7 +253,8 @@
             />
             Я согласен на обработку данных (обязательно)
           </label>
-          <span class="order-form__error" id="order-agreement-error"></span>
+          <span class="order-form__error" id="order-agreement-error">
+</span>
         </div>
 
         <div class="order-form__actions">
@@ -276,10 +263,5 @@
         </div>
       </form>
     </dialog>
-
-
-    <a class="scroll-top" href="#top" aria-label="Вернуться в начало страницы">
-      &uarr;
-    </a>
-  </body>
+</body>
 </html>
