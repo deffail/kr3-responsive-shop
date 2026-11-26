@@ -26,3 +26,40 @@ nav { order: 1; width: 100%; }
 }
 .catalog-tools { display: grid; gap: 8px; margin-top: 16px; }
 .catalog-layout fieldset { position: static; }
+
+/* Экранные разделы и навигация практик 12 и 14 */
+body { min-height: 200vh; display: flex; flex-direction: column; }
+body.page-index { min-height: 300vh; }
+main.wrap { flex: 1; }
+body > header { position: sticky; top: 0; z-index: 4; background: var(--paper); }
+html { scroll-padding-top: 125px; }
+.back-top { width: 52px; height: 52px; align-content: center; gap: 0; line-height: 1; }
+.back-top small { font-size: 10px; line-height: 1.2; }
+.back-top span { color: #ffd78b; }
+.paper-guide { margin-block: clamp(36px,8vh,100px); display: grid; align-items: center; gap: 24px; }
+.paper-guide img { max-height: 54vh; object-fit: cover; }
+@media(min-width:768px){
+  .paper-guide { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1.2fr 1fr 1.2fr; }
+  .footer-grid > div:first-child { grid-row: span 2; }
+  .footer-grid .footer-buy { grid-column: 2; grid-row: 2; }
+  .footer-grid > div:last-child { grid-column: 3; grid-row: 1 / span 2; }
+}
+@media(max-width:767px){
+  .catalog-layout .products-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px 10px; }
+  .catalog-layout .product-card h3 { font-size: clamp(22px,6vw,29px); }
+  .catalog-layout .card-line { display: grid; gap: 4px; }
+  .catalog-layout .quick { width: 100%; padding-inline: 4px; }
+  .mast { gap: 2px 8px; padding-block: 4px; }
+  .mast nav { justify-content: space-between; gap: 4px; }
+  .mast .brand { font-size: 26px; }
+  .mast .reserve { padding-inline: 10px; }
+  .mast nav a { font-size: 14px; }
+}
+@media(prefers-reduced-motion:no-preference){
+  .back-top:not([hidden]) { animation: stamp-in .25s ease-out; }
+  .product-card:hover picture img, .product-card:focus-within picture img { transform: scale(1.035); }
+  .product-card picture { display: block; overflow: hidden; }
+  .product-card img { transition: transform .28s ease; }
+  @keyframes stamp-in { from { opacity: 0; transform: translateY(8px) rotate(-12deg); } to { opacity: 1; transform: none; } }
+}
