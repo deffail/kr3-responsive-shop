@@ -47,6 +47,7 @@ function renderCollection() {
   const basket = find("#basket");
   if (!basket) return;
   basket.replaceChildren();
+  find("#cart-picks").hidden = entries.length > 0;
   let sum = 0;
   for (const [id, qty] of entries) {
     sum += prints[id][1] * qty;

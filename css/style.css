@@ -111,3 +111,7 @@ footer { background: #26271f; color: #faf7ed; margin-top: 36px; }
   box-shadow: 0 2px 8px #26271f33;
 }
 .back-top:hover { background: var(--accent); }
+.cart-picks { margin-top: 48px; }
+.cart-picks > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-top: 20px; }
+.cart-picks > div > a { text-decoration: none; }
+.cart-picks img { aspect-ratio: 2 / 1; object-fit: cover; }
