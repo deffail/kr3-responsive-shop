@@ -47,8 +47,10 @@ details { border-bottom: 1px solid var(--line); padding: 15px 0; }
 summary { cursor: pointer; font-weight: 600; }
 .foot { padding-block: 22px; }
 .foot a { margin-left: auto; }
-.skip { position: absolute; left: 1rem; top: -7rem; background: white; padding: 1rem; }
-.skip:focus { top: 0; z-index: 2; }
+.skip { position: fixed; left: 1rem; top: -7rem; z-index: 1000; color: #fff; background: #26271f; padding: .75rem 1rem; }
+.skip:focus { top: 1rem; outline-color: #fff; }
+footer :focus-visible, .back-top:focus-visible { outline-color: #ffd78b; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 fieldset { border: 1px solid var(--line); margin: 0; padding: 16px; }
 legend { font-weight: 700; }
 fieldset label { display: flex; gap: .6em; align-items: center; min-height: 44px; cursor: pointer; }
