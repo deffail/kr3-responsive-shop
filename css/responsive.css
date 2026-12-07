@@ -558,3 +558,14 @@ html[data-theme="dark"] footer :focus-visible { outline-color: #ffd78b; }
   .review-slide:not([hidden]) { animation: review-card-enter .7s cubic-bezier(.18,.75,.22,1) both; }
   @keyframes review-card-enter { from { opacity: 0; transform: translateX(40px) rotate(2deg) scale(.96); } to { opacity: 1; transform: translateX(0) rotate(0) scale(1); } }
 }
+
+@media (max-width: 767px) {
+  .page-index .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .page-index .product-card { padding: 8px; min-width: 0; }
+  .page-index .product-card h3 { font-size: clamp(20px, 6vw, 28px); }
+  .page-index .product-card small { font-size: 10px; letter-spacing: .03em; }
+  .page-index .card-line { display: grid; gap: 4px; }
+  .page-index .product-card .actions { grid-template-columns: 1fr; }
+  .page-index .product-card .quick { width: 100%; padding-inline: 4px; }
+}
+.reviews-carousel__controls .review-pause { width: auto; padding: 0 16px; border-radius: 24px; font-size: 14px; }

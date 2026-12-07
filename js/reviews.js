@@ -19,11 +19,20 @@ if (carousel) {
   controls.hidden = false;
   show(0);
   start();
-  carousel.addEventListener("mouseenter", stop);
-  carousel.addEventListener("mouseleave", start);
-  carousel.addEventListener("focusin", stop);
-  carousel.addEventListener("focusout", (event) => { if (!carousel.contains(event.relatedTarget)) start(); });
-  reducedMotion.addEventListener("change", () => { stop(); start(); });
+  const pause = document.createElement("button");
+  pause.type = "button";
+  pause.className = "review-pause";
+  pause.textContent = "Пауза";
+  pause.setAttribute("aria-pressed", "false");
+  controls.append(pause);
+  let paused = false;
+  pause.addEventListener("click", () => {
+    paused = !paused;
+    pause.textContent = paused ? "Включить" : "Пауза";
+    pause.setAttribute("aria-pressed", String(paused));
+    if (paused) stop(); else start();
+  });
+  reducedMotion.addEventListener("change", () => { stop(); if (!paused) start(); });
   carousel.querySelector(".review-prev").addEventListener("click", () => show(current - 1));
   carousel.querySelector(".review-next").addEventListener("click", () => show(current + 1));
 }
