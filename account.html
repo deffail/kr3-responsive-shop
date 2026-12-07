@@ -13,7 +13,7 @@
       href="https://deffail.github.io/kr3-responsive-shop/account.html"
     />
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/responsive.css?v=3" />
+    <link rel="stylesheet" href="css/responsive.css?v=4" />
     <script defer src="js/shop.js"></script>
     <script defer src="js/collection.js"></script>
   </head>
@@ -39,28 +39,24 @@
     <main class="wrap" id="main">
       <small>МОЯ КОЛЛЕКЦИЯ</small>
       <h1>Личный кабинет</h1>
-      <p>Избранное и история учебных заявок хранятся в этом браузере.</p>
-      <section>
-        <h2>Избранное</h2>
-        <ul id="favorites"></ul>
-      </section>
-      <section>
-        <h2>Мои заявки</h2>
-        <ul id="history"></ul>
-      </section>
-      <section>
-        <h2>Профиль</h2>
-        <form id="profile" class="checkout">
-          <label
-            >Как к вам обращаться<input
-              name="nickname"
-              required
-              maxlength="60" /></label
-          ><button class="button">Сохранить имя</button
-          ><button type="button" class="quick" id="forget">Удалить имя</button>
-        </form>
-        <p id="profile-status" role="status"></p>
-      </section>
+      <p class="account-intro">Ваши избранные постеры и заявки собраны здесь.</p>
+      <div class="account-layout">
+        <section class="account-panel account-profile">
+          <small>ВАШ ПРОФИЛЬ</small>
+          <h2>Рады знакомству</h2>
+          <p>Укажите имя, чтобы сделать кабинет своим.</p>
+          <form id="profile" class="checkout">
+            <label>Как к вам обращаться<input name="nickname" required maxlength="60" autocomplete="given-name"></label>
+            <button class="button">Сохранить имя</button>
+            <button type="button" class="quick" id="forget">Удалить имя</button>
+          </form>
+          <p id="profile-status" role="status"></p>
+        </section>
+        <div class="account-collections">
+          <section class="account-panel"><h2>Избранное</h2><p>Сохраняйте понравившиеся работы, чтобы вернуться к ним позже.</p><ul id="favorites"></ul><a href="catalog.html">Перейти в каталог →</a></section>
+          <section class="account-panel"><h2>Мои заявки</h2><p>Здесь появятся выбранные вами работы.</p><ul id="history"></ul><a href="cart.html">Открыть корзину →</a></section>
+        </div>
+      </div>
       <section class="paper-guide">
         <img
           loading="lazy"
