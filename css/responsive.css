@@ -508,3 +508,30 @@ html {
 .studio-contacts .contact-lines { gap: 8px 24px; }
 .studio-contacts .contact-lines a { font-weight: 600; }
 #feedback { margin-top: 48px; }
+
+/* Переключатель и тёмная тема */
+.theme-toggle { flex: 0 0 44px; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: transparent; font-size: 23px; cursor: pointer; }
+.theme-toggle:hover { background: var(--accent); color: #fff; }
+html[data-theme="dark"] { --paper: #1d211e; --ink: #f5efdf; --accent: #ff9a79; --line: #66695e; color-scheme: dark; }
+html[data-theme="dark"] .product-card { background: #3b342b; border-color: #786a53; box-shadow: 5px 5px 0 #a4753c; }
+html[data-theme="dark"] .product-card:nth-child(3n+2) { background: #293d34; box-shadow: 5px 5px 0 #628c6e; }
+html[data-theme="dark"] .product-card:nth-child(3n) { background: #303a4a; box-shadow: 5px 5px 0 #7088b0; }
+html[data-theme="dark"] .product-card small { color: #e4dccb; }
+html[data-theme="dark"] .product-card .card-line h3, html[data-theme="dark"] #popular .heading h2 { color: #ffe1aa; }
+html[data-theme="dark"] .checkout, html[data-theme="dark"] .contact, html[data-theme="dark"] .account-panel, html[data-theme="dark"] .cart-panel, html[data-theme="dark"] .notes article, html[data-theme="dark"] .studio-strip, html[data-theme="dark"] .studio-contacts { background: #30362f; }
+html[data-theme="dark"] .mast .studio-menu__panel { background: #30362f; }
+html[data-theme="dark"] .mast .studio-menu__panel a:hover, html[data-theme="dark"] .mast .studio-menu__panel a:focus-visible { background: #50584d; }
+html[data-theme="dark"] .button, html[data-theme="dark"] .product-card__button { color: #1d211e; background: #f0c77e; border-color: #f0c77e; }
+html[data-theme="dark"] .button:hover, html[data-theme="dark"] .product-card__button:hover { background: #ff9a79; }
+html[data-theme="dark"] .quick { color: #f5efdf; background: #3a4239; border-color: #999d8b; }
+html[data-theme="dark"] .quick:hover, html[data-theme="dark"] .actions [aria-pressed="true"] { color: #fff; background: #81503c; }
+html[data-theme="dark"] input:not([type="radio"]):not([type="checkbox"]), html[data-theme="dark"] select, html[data-theme="dark"] textarea { color: #f5efdf; background: #202722; border-color: #999d8b; }
+html[data-theme="dark"] thead { color: #f5efdf; background: #454d42; }
+html[data-theme="dark"] .order-form__error, html[data-theme="dark"] .order-form__summary { color: #ffb09d; }
+html[data-theme="dark"] :focus-visible { outline-color: #9ac9ff; }
+html[data-theme="dark"] footer :focus-visible { outline-color: #ffd78b; }
+@media (max-width: 767px) { .mast nav { gap: 1px; } .theme-toggle { flex-basis: 38px; width: 38px; height: 38px; font-size: 20px; } .mast nav a, .mast .studio-menu > summary { font-size: 13px; } }
+/* Цветная печать вращается рядом с обложкой. */
+.page-index .hero figure { position: relative; }
+.page-index .hero figure::after { content: "✳"; position: absolute; right: -9px; top: -18px; display: grid; place-items: center; width: 54px; height: 54px; border: 2px solid #faf7ed; border-radius: 50%; background: #ac3923; color: #fff4d8; font-size: 38px; line-height: 1; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .page-index .hero figure::after { animation: print-stamp 7s linear infinite; } @keyframes print-stamp { to { transform: rotate(360deg); } } }
