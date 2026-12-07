@@ -7,6 +7,14 @@ if (filters) {
   const grid = document.querySelector(".products-grid");
   const search = document.querySelector("#search");
   const sort = document.querySelector("#sort");
+  function openSearchFromLink() {
+    if (location.hash === "#search") {
+      filterPanel.open = true;
+      search.focus();
+    }
+  }
+  window.addEventListener("hashchange", openSearchFromLink);
+  openSearchFromLink();
   function price(card) {
     return Number(
       card.querySelector(".card-line b").textContent.replace(/\D/g, ""),
