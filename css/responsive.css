@@ -93,3 +93,26 @@ html { scroll-padding-top: 125px; }
 .catalog-filters { border: 1px solid var(--line); padding: 0 14px 14px; }
 .catalog-filters:not([open]) { padding-bottom: 0; }
 .catalog-filters fieldset { margin-top: 8px; }
+/* Значки помогают быстро найти контакты мастерской. */
+.footer-grid a[href="about.html#map"]::before { content: "📍"; }
+.footer-grid a[href^="tel:"]::before { content: "📞"; }
+.footer-grid a[href^="mailto:"]::before { content: "✉️"; }
+.footer-grid > div:last-child > span:not(.socials)::before { content: "🕒"; }
+.footer-grid .socials::before { content: "💬"; }
+.footer-grid a[href="about.html#map"]::before,
+.footer-grid a[href^="tel:"]::before,
+.footer-grid a[href^="mailto:"]::before,
+.footer-grid > div:last-child > span::before { display: inline-block; width: 1.8em; }
+
+/* Кнопки удобно нажимать пальцем, основные действия заметнее. */
+@media (max-width: 767px) {
+  .button, .quick { min-height: 48px; border-radius: 12px; font-size: 15px; font-weight: 600; }
+  .quick { background: #f0eadc; border-color: #b6ad9c; }
+  .product-card__button { width: 100%; color: #fff; background: var(--ink); border-color: var(--ink); }
+  .product-card__button:hover { background: var(--accent); color: #fff; }
+  .product-card .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .catalog-layout .product-card .actions { grid-template-columns: 1fr; }
+  .product-card .actions .quick { width: 100%; padding-inline: 5px; }
+  .actions [aria-pressed="true"] { background: #f5ded5; border-color: var(--accent); }
+  .quick:disabled { opacity: .55; }
+}
