@@ -1,3 +1,16 @@
+const studioMenu = document.querySelector(".studio-menu");
+if (studioMenu) {
+  document.addEventListener("click", (event) => {
+    if (!studioMenu.contains(event.target)) studioMenu.open = false;
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && studioMenu.open) {
+      studioMenu.open = false;
+      studioMenu.querySelector("summary").focus();
+    }
+  });
+}
+
 const filters = document.querySelector("#filters");
 if (filters) {
   const filterPanel = document.querySelector(".catalog-filters");
@@ -5,16 +18,7 @@ if (filters) {
     filterPanel.open = true;
   const cards = [...document.querySelectorAll(".product-card")];
   const grid = document.querySelector(".products-grid");
-  const search = document.querySelector("#search");
   const sort = document.querySelector("#sort");
-  function openSearchFromLink() {
-    if (location.hash === "#search") {
-      filterPanel.open = true;
-      search.focus();
-    }
-  }
-  window.addEventListener("hashchange", openSearchFromLink);
-  openSearchFromLink();
   function price(card) {
     return Number(
       card.querySelector(".card-line b").textContent.replace(/\D/g, ""),
@@ -22,19 +26,13 @@ if (filters) {
   }
   function updateCatalog() {
     const format = filters.querySelector(":checked").value;
-    const query = search.value.trim().toLocaleLowerCase("ru");
     const sorted = [...cards];
     if (sort.value !== "original")
       sorted.sort(
         (a, b) => (price(a) - price(b)) * (sort.value === "low" ? 1 : -1),
       );
     for (const card of sorted) {
-      const title = card
-        .querySelector("h3")
-        .textContent.toLocaleLowerCase("ru");
-      card.hidden =
-        (format !== "all" && card.dataset.format !== format) ||
-        !title.includes(query);
+      card.hidden = format !== "all" && card.dataset.format !== format;
       grid.append(card);
     }
     document.querySelector("#count").textContent =
@@ -45,10 +43,8 @@ if (filters) {
   }
   filters.addEventListener("change", updateCatalog);
   sort.addEventListener("change", updateCatalog);
-  search.addEventListener("input", updateCatalog);
   document.querySelector("#reset-filter").addEventListener("click", () => {
     filters.querySelector("[value=all]").checked = true;
-    search.value = "";
     sort.value = "original";
     updateCatalog();
   });

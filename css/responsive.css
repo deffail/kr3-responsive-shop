@@ -479,3 +479,26 @@ html {
   @keyframes card-arrive { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes menu-arrive { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
 }
+
+/* Оформление карточек серии */
+.product-card { padding: 12px; background: #f0e5d0; border: 1px solid #d5c6af; box-shadow: 5px 5px 0 #d9b66f; }
+.product-card:nth-child(3n+2) { background: #e5ede0; box-shadow: 5px 5px 0 #83a28a; }
+.product-card:nth-child(3n) { background: #e5e9f1; box-shadow: 5px 5px 0 #8297b7; }
+.product-card img { aspect-ratio: 4 / 3; object-fit: cover; }
+.mast .studio-menu__panel { background: #faf7ed; }
+@media (max-width: 767px) { .catalog-layout .products-grid { gap: 20px 12px; } .catalog-layout .product-card { padding: 8px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .product-card { transition: transform .3s ease, box-shadow .3s ease; }
+  .product-card img { animation: print-sway 5s ease-in-out infinite; }
+  .product-card:nth-child(3n+2) img { animation-delay: -.8s; }
+  .product-card:nth-child(3n) img { animation-delay: -1.6s; }
+  .product-card:focus-within, .product-card:hover { transform: translateY(-7px) rotate(-.5deg); box-shadow: 9px 10px 0 #c78355; }
+  .product-card:focus-within img, .product-card:hover img { animation-play-state: paused; }
+  @keyframes print-sway { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .product-card { animation: none; }
+  @media (hover: hover) {
+    .product-card:hover img, .product-card:focus-within img { animation: none; transform: scale(1.08) rotate(-2deg); }
+  }
+}
