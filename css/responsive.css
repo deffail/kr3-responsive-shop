@@ -71,3 +71,25 @@ html { scroll-padding-top: 125px; }
   .catalog-layout fieldset { padding-block: 8px; }
   .order-dialog__close { flex-shrink: 0; }
 }
+
+/* Мобильный каталог и карточки */
+@media (max-width: 767px) {
+  .page-index .hero { gap: 18px; }
+  .page-index .intro h1 { font-size: clamp(42px, 12vw, 58px); }
+  .page-index .intro p { margin-block: 12px; }
+  .page-index .intro .button { width: 100%; }
+  .catalog-layout fieldset label { display: inline-flex; margin-right: 10px; min-height: 40px; font-size: 14px; }
+  .catalog-tools { gap: 6px; margin-top: 10px; }
+  .catalog-layout .products-grid { gap: 28px 12px; }
+  .catalog-layout .product-card .actions { display: grid; gap: 6px; }
+  .catalog-layout .product-card small { font-size: 10px; letter-spacing: .03em; }
+  .catalog-layout .product-card h3 { font-size: clamp(21px, 6vw, 28px); }
+  .page-product-7 .detail .button, .page-product-8 .detail .button, .page-product-9 .detail .button, .detail .button { width: 100%; }
+}
+
+.catalog-filters > summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; }
+.catalog-filters > summary::after { content: "+"; font-size: 24px; }
+.catalog-filters[open] > summary::after { content: "−"; }
+.catalog-filters { border: 1px solid var(--line); padding: 0 14px 14px; }
+.catalog-filters:not([open]) { padding-bottom: 0; }
+.catalog-filters fieldset { margin-top: 8px; }

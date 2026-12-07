@@ -1,5 +1,7 @@
 const filters = document.querySelector("#filters");
 if (filters) {
+  const filterPanel = document.querySelector(".catalog-filters");
+  if (filterPanel && window.matchMedia("(min-width: 768px)").matches) filterPanel.open = true;
   const cards = [...document.querySelectorAll(".product-card")];
   const grid = document.querySelector(".products-grid");
   const search = document.querySelector("#search");

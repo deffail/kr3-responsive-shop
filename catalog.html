@@ -31,9 +31,10 @@
 <main class="wrap" id="main">
 <small>СЕРИЯ 01</small>
 <h1>Форма и ритм</h1>
-<p>Шесть авторских листов в двух форматах.</p>
+<p>Девять авторских листов в двух форматах.</p>
 <div class="catalog-layout">
 <aside>
+<details class="catalog-filters"><summary>Фильтры и поиск</summary>
 <fieldset id="filters">
 <legend>Формат листа</legend>
 <label>
@@ -47,10 +48,11 @@
 <label for="search">Название листа</label><input id="search" type="search" placeholder="Например, Арка">
 <label for="sort">Сортировка</label><select id="sort"><option value="original">По серии</option><option value="low">Сначала дешевле</option><option value="high">Сначала дороже</option></select>
 <button class="quick" id="reset-filter" type="button">Сбросить фильтры</button></div>
+</details>
 </aside>
 <section aria-labelledby="catalog-products-title">
 <h2 class="visually-hidden" id="catalog-products-title">Постеры серии</h2>
-<p id="count" role="status">Показано 6 из 6</p>
+<p id="count" role="status">Показано 9 из 9</p>
 <div class="products-grid">
 <article class="product-card" data-format="A3">
 <a href="product.html">
@@ -58,7 +60,7 @@
 <source type="image/webp" srcset="images/0-480.webp 480w, images/0-800.webp 800w, images/0-1200.webp 1200w" sizes="(min-width: 1280px) 314px, (min-width: 1024px) 26vw, (min-width: 768px) 34vw, calc((100vw - 50px) / 2)">
 <img src="images/0.jpg" width="800" height="600" alt="Синие волны и киноварное солнце на тёплой бумаге." loading="lazy">
 </picture>
-<small>ЛИСТ 01 / 06 · A3</small>
+<small>ЛИСТ 01 / 09 · A3</small>
 <div class="card-line">
 <h3>Прилив</h3>
 <b>1 800 ₽</b>
@@ -72,7 +74,7 @@
 <source type="image/webp" srcset="images/1-480.webp 480w, images/1-800.webp 800w, images/1-1200.webp 1200w" sizes="(min-width: 1280px) 314px, (min-width: 1024px) 26vw, (min-width: 768px) 34vw, calc((100vw - 50px) / 2)">
 <img src="images/1.jpg" width="800" height="600" alt="Терракотовые арки на персиковом фоне." loading="lazy">
 </picture>
-<small>ЛИСТ 02 / 06 · A4</small>
+<small>ЛИСТ 02 / 09 · A4</small>
 <div class="card-line">
 <h3>Арка</h3>
 <b>1 200 ₽</b>
@@ -86,7 +88,7 @@
 <source type="image/webp" srcset="images/2-480.webp 480w, images/2-800.webp 800w, images/2-1200.webp 1200w" sizes="(min-width: 1280px) 314px, (min-width: 1024px) 26vw, (min-width: 768px) 34vw, calc((100vw - 50px) / 2)">
 <img src="images/2.jpg" width="800" height="600" alt="Кобальтовые кольца на охристом поле." loading="lazy">
 </picture>
-<small>ЛИСТ 03 / 06 · A3</small>
+<small>ЛИСТ 03 / 09 · A3</small>
 <div class="card-line">
 <h3>Орбита</h3>
 <b>1 800 ₽</b>
@@ -100,7 +102,7 @@
 <source type="image/webp" srcset="images/3-480.webp 480w, images/3-800.webp 800w, images/3-1200.webp 1200w" sizes="(min-width: 1280px) 314px, (min-width: 1024px) 26vw, (min-width: 768px) 34vw, calc((100vw - 50px) / 2)">
 <img src="images/3.jpg" width="800" height="600" alt="Зелёные кольца на фисташковой бумаге." loading="lazy">
 </picture>
-<small>ЛИСТ 04 / 06 · A4</small>
+<small>ЛИСТ 04 / 09 · A4</small>
 <div class="card-line">
 <h3>Каскад</h3>
 <b>1 200 ₽</b>
@@ -114,7 +116,7 @@
 <source type="image/webp" srcset="images/4-480.webp 480w, images/4-800.webp 800w, images/4-1200.webp 1200w" sizes="(min-width: 1280px) 314px, (min-width: 1024px) 26vw, (min-width: 768px) 34vw, calc((100vw - 50px) / 2)">
 <img src="images/4.jpg" width="800" height="600" alt="Песчаные гребни под оранжевым солнцем." loading="lazy">
 </picture>
-<small>ЛИСТ 05 / 06 · A3</small>
+<small>ЛИСТ 05 / 09 · A3</small>
 <div class="card-line">
 <h3>Дюна</h3>
 <b>1 800 ₽</b>
@@ -128,13 +130,25 @@
 <source type="image/webp" srcset="images/5-480.webp 480w, images/5-800.webp 800w, images/5-1200.webp 1200w" sizes="(min-width: 1280px) 314px, (min-width: 1024px) 26vw, (min-width: 768px) 34vw, calc((100vw - 50px) / 2)">
 <img src="images/5.jpg" width="800" height="600" alt="Фиолетовые арки на пыльно-розовом листе." loading="lazy">
 </picture>
-<small>ЛИСТ 06 / 06 · A4</small>
+<small>ЛИСТ 06 / 09 · A4</small>
 <div class="card-line">
 <h3>Эхо</h3>
 <b>1 200 ₽</b>
 </div>
 </a>
 <button type="button" aria-label="Быстрый заказ: Эхо" class="product-card__button quick" data-product="Эхо">Быстрый заказ</button><div class="actions"><button aria-label="В корзину: Эхо" class="quick" data-add="5">В корзину</button><button aria-label="В избранное: Эхо" class="quick" data-fav="5" aria-pressed="false">В избранное</button></div>
+</article>
+<article class="product-card" data-format="A3">
+<a href="product-7.html"><img src="images/7.svg" width="800" height="600" alt="Терракотовое солнце над синими ступенями на кремовом фоне" loading="lazy"><small>ЛИСТ 07 / 09 · A3</small><div class="card-line"><h3>Зенит</h3><b>1 800 ₽</b></div></a>
+<button type="button" aria-label="Быстрый заказ: Зенит" class="product-card__button quick" data-product="Зенит">Быстрый заказ</button><div class="actions"><button type="button" aria-label="В корзину: Зенит" class="quick" data-add="6">В корзину</button><button type="button" aria-label="В избранное: Зенит" class="quick" data-fav="6" aria-pressed="false">В избранное</button></div>
+</article>
+<article class="product-card" data-format="A4">
+<a href="product-8.html"><img src="images/8.svg" width="800" height="600" alt="Зелёные листья и коралловые круги на светлой бумаге" loading="lazy"><small>ЛИСТ 08 / 09 · A4</small><div class="card-line"><h3>Сад</h3><b>1 200 ₽</b></div></a>
+<button type="button" aria-label="Быстрый заказ: Сад" class="product-card__button quick" data-product="Сад">Быстрый заказ</button><div class="actions"><button type="button" aria-label="В корзину: Сад" class="quick" data-add="7">В корзину</button><button type="button" aria-label="В избранное: Сад" class="quick" data-fav="7" aria-pressed="false">В избранное</button></div>
+</article>
+<article class="product-card" data-format="A3">
+<a href="product-9.html"><img src="images/9.svg" width="800" height="600" alt="Синие волнистые линии и золотистый круг на светлой бумаге" loading="lazy"><small>ЛИСТ 09 / 09 · A3</small><div class="card-line"><h3>Горизонт</h3><b>1 800 ₽</b></div></a>
+<button type="button" aria-label="Быстрый заказ: Горизонт" class="product-card__button quick" data-product="Горизонт">Быстрый заказ</button><div class="actions"><button type="button" aria-label="В корзину: Горизонт" class="quick" data-add="8">В корзину</button><button type="button" aria-label="В избранное: Горизонт" class="quick" data-fav="8" aria-pressed="false">В избранное</button></div>
 </article>
 </div>
 </section>
