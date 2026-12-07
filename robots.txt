@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://deffail.github.io/kr3-responsive-shop/sitemap.xml
