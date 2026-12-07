@@ -14,9 +14,10 @@
     />
     <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/responsive.css?v=11" />
+    <link rel="stylesheet" href="css/responsive.css?v=12" />
     <script defer src="js/shop.js?v=9"></script>
     <script defer src="js/main.js"></script>
+    <script defer src="js/reviews.js"></script>
     <script defer src="js/collection.js"></script>
   </head>
   <body id="top" class="page-index">
@@ -350,7 +351,16 @@
         </details>
       </section>
       <p id="success-message" role="status"></p>
-      <section class="studio-strip">
+      <section class="reviews-carousel" aria-labelledby="reviews-title">
+  <div class="reviews-carousel__heading"><div><small>ВПЕЧАТЛЕНИЯ</small><h2 id="reviews-title">Постеры в деталях</h2></div><p>Примеры отзывов для демонстрации витрины</p></div>
+  <div class="reviews-carousel__slides" id="review-slides">
+    <blockquote class="review-slide"><p>«Тёплые оттенки и спокойный ритм линий — постер легко представить над рабочим столом».</p><footer>Пример отзыва · о «Дюне»</footer></blockquote>
+    <blockquote class="review-slide"><p>«Нравится, что в серии можно собрать пару: сюжеты разные, но выглядят вместе цельно».</p><footer>Пример отзыва · о серии</footer></blockquote>
+    <blockquote class="review-slide"><p>«Контрастное солнце и синие волны сразу привлекают взгляд. Хороший акцент для светлой комнаты».</p><footer>Пример отзыва · о «Приливе»</footer></blockquote>
+  </div>
+  <div class="reviews-carousel__controls" hidden><button class="review-prev" type="button" aria-label="Предыдущий отзыв">←</button><span class="review-count" aria-live="polite"></span><button class="review-next" type="button" aria-label="Следующий отзыв">→</button></div>
+</section>
+<section class="studio-strip">
         <div>
           <small>О МАСТЕРСКОЙ</small>
           <h2>От линии до отпечатка</h2>
