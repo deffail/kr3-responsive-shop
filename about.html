@@ -6,14 +6,14 @@
     <title>О студии — Оттиск</title>
     <meta
       name="description"
-      content="О студии «Оттиск», серии графических постеров, цветоделении, ризографии и бумаге."
+      content="О студии «Оттиск», ризографических постерах, бумаге, контактах и расположении мастерской."
     />
     <link
       rel="canonical"
       href="https://deffail.github.io/kr3-responsive-shop/about.html"
     />
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/responsive.css?v=9" />
+    <link rel="stylesheet" href="css/responsive.css?v=10" />
     <script defer src="js/shop.js?v=9"></script>
     <script defer src="js/collection.js"></script>
   </head>
@@ -30,8 +30,7 @@
           <details class="studio-menu">
             <summary>О студии <span aria-hidden="true">⌄</span></summary>
             <div class="studio-menu__panel">
-              <a href="about.html" aria-current="page">О нас</a>
-              <a href="contacts.html">Контакты</a>
+              <a href="about.html" aria-current="page">О нас и контакты</a>
               <a href="service.html">Доставка и оплата</a>
               <a href="index.html#faq">Частые вопросы</a>
             </div>
@@ -99,6 +98,23 @@
           </article>
         </div>
       </section>
+      <section id="contacts" class="studio-contacts"><small>БУДЕМ НА СВЯЗИ</small><h2>Контакты мастерской</h2><address class="contact-lines">
+        <a href="tel:+79260320934">+7 (926) 032-09-34</a
+        ><a href="mailto:itrochin19@gmail.com">itrochin19@gmail.com</a
+        ><span class="socials"
+          ><a role="link" aria-disabled="true" title="Ссылка пока не подключена"
+            >VK</a
+          >
+          ·
+          <a role="link" aria-disabled="true" title="Ссылка пока не подключена"
+            >Telegram</a
+          ></span
+        >
+      </address>
+      <p>
+        Вторник — суббота, 12:00–19:00 по Москве. Воскресенье и понедельник —
+        выходные.
+      </p></section>
       <section id="map" class="map-block">
         <div>
           <small>КАК НАС НАЙТИ</small>
@@ -120,6 +136,26 @@
           title="Яндекс Карты — Западная улица, 1"
           src="https://yandex.ru/map-widget/v1/?ll=37.858644,55.81954&amp;z=17&amp;pt=37.858644,55.81954,pm2rdm"
         ></iframe>
+      </section>
+      <section id="feedback">
+        <h2>Вопрос мастерской</h2>
+        <p>
+          Можно уточнить размер листа, упаковку или особенности печати. Форма
+          демонстрационная.
+        </p>
+        <form id="feedback-form" class="checkout">
+          <label>Ваша почта<input type="email" required /></label
+          ><label
+            >Тема<select>
+              <option>Выбор постера</option>
+              <option>Получение заказа</option>
+              <option>Качество печати</option>
+            </select></label
+          ><label class="wide"
+            >Сообщение<textarea required rows="3"></textarea></label
+          ><button class="button">Оформить вопрос</button>
+        </form>
+        <p id="feedback-status" role="status"></p>
       </section>
     </main>
     <footer>
@@ -153,7 +189,7 @@
         <span>Вт–сб, 12:00–19:00</span>
         <a href="mailto:itrochin19@gmail.com">itrochin19@gmail.com</a>
         <span class="socials"><a role="link" aria-disabled="true" title="Ссылка пока не подключена">VK</a> · <a role="link" aria-disabled="true" title="Ссылка пока не подключена">Telegram</a></span>
-        <a href="contacts.html#feedback">Задать вопрос ↗</a>
+        <a href="about.html#feedback">Задать вопрос ↗</a>
       </div>
     </div>
     <div class="footer-base"><span>© 2026 Студия «Оттиск». Все права защищены.</span><a href="#top">Наверх ↑</a></div>

@@ -502,3 +502,9 @@ html {
     .product-card:hover img, .product-card:focus-within img { animation: none; transform: scale(1.08) rotate(-2deg); }
   }
 }
+
+.studio-contacts { padding: clamp(24px, 4vw, 40px); background: #e8dcc5; border-top: 3px solid var(--accent); }
+.studio-contacts h2 { margin: 10px 0 20px; }
+.studio-contacts .contact-lines { gap: 8px 24px; }
+.studio-contacts .contact-lines a { font-weight: 600; }
+#feedback { margin-top: 48px; }
