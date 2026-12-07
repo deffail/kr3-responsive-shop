@@ -11,9 +11,10 @@ let opener = null;
 function validateField(field) {
   let message = "";
   if (field.validity.valueMissing) {
-    message = field.type === "checkbox"
-      ? "Подтвердите согласие на обработку данных."
-      : "Заполните это обязательное поле.";
+    message =
+      field.type === "checkbox"
+        ? "Подтвердите согласие на обработку данных."
+        : "Заполните это обязательное поле.";
   } else if (field.id === "order-name" && field.value.trim().length < 2) {
     message = "Введите имя: минимум 2 символа, не считая пробелов по краям.";
   } else if (field.validity.typeMismatch) {
@@ -30,19 +31,23 @@ function validateField(field) {
 }
 
 function updateErrorSummary() {
-  const count = requiredFields.filter(field => field.hasAttribute("aria-invalid")).length;
-  errorSummary.textContent = count ? `Проверьте поля с ошибками: ${count}. Подсказки указаны под полями.` : "";
+  const count = requiredFields.filter((field) =>
+    field.hasAttribute("aria-invalid"),
+  ).length;
+  errorSummary.textContent = count
+    ? `Проверьте поля с ошибками: ${count}. Подсказки указаны под полями.`
+    : "";
 }
 
 function clearErrors() {
-  requiredFields.forEach(field => {
+  requiredFields.forEach((field) => {
     field.removeAttribute("aria-invalid");
     document.getElementById(`${field.id}-error`).textContent = "";
   });
   errorSummary.textContent = "";
 }
 
-document.querySelectorAll("button.product-card__button").forEach(button => {
+document.querySelectorAll("button.product-card__button").forEach((button) => {
   button.addEventListener("click", () => {
     opener = button;
     orderForm.reset();
@@ -56,8 +61,10 @@ document.querySelectorAll("button.product-card__button").forEach(button => {
   });
 });
 
-["close-order-dialog", "close-order-icon"].forEach(id => {
-  document.getElementById(id).addEventListener("click", () => orderDialog.close());
+["close-order-dialog", "close-order-icon"].forEach((id) => {
+  document
+    .getElementById(id)
+    .addEventListener("click", () => orderDialog.close());
 });
 
 // Escape закрывает нативный dialog; событие close обрабатывает все способы закрытия.
@@ -67,17 +74,21 @@ orderDialog.addEventListener("close", () => {
 });
 
 // Координаты позволяют отличить затемнение от свободного места внутри окна.
-orderDialog.addEventListener("click", event => {
+orderDialog.addEventListener("click", (event) => {
   const rect = orderDialog.getBoundingClientRect();
-  if (event.target === orderDialog &&
-      (event.clientX < rect.left || event.clientX > rect.right ||
-       event.clientY < rect.top || event.clientY > rect.bottom)) {
+  if (
+    event.target === orderDialog &&
+    (event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom)
+  ) {
     orderDialog.close();
   }
 });
 
 // Не показываем ошибки до первой попытки отправки. Исправленные ошибки убираем сразу.
-requiredFields.forEach(field => {
+requiredFields.forEach((field) => {
   const recheck = () => {
     if (field.hasAttribute("aria-invalid")) {
       validateField(field);
@@ -88,9 +99,9 @@ requiredFields.forEach(field => {
   field.addEventListener("change", recheck);
 });
 
-orderForm.addEventListener("submit", event => {
+orderForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  const invalidFields = requiredFields.filter(field => !validateField(field));
+  const invalidFields = requiredFields.filter((field) => !validateField(field));
   updateErrorSummary();
   if (invalidFields.length) {
     invalidFields[0].focus();
@@ -109,4 +120,3 @@ orderForm.addEventListener("submit", event => {
   successMessage.textContent = `Заявка на «${product}» заполнена успешно. Это учебный проект: данные не отправлены.`;
   successMessage.scrollIntoView({ block: "nearest" });
 });
-
