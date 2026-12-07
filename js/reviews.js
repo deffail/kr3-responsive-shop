@@ -8,6 +8,7 @@ if (carousel) {
   let timer;
   function show(index) {
     current = (index + slides.length) % slides.length;
+    carousel.dataset.slide = String(current);
     slides.forEach((slide, i) => { slide.hidden = i !== current; });
     count.textContent = (current + 1) + " / " + slides.length;
   }

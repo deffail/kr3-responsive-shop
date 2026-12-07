@@ -547,3 +547,14 @@ html[data-theme="dark"] footer :focus-visible { outline-color: #ffd78b; }
 .reviews-carousel__controls button { width: 48px; height: 48px; border: 1px solid #26271f; background: #faf7ed; color: #26271f; border-radius: 50%; font-size: 23px; cursor: pointer; }
 .reviews-carousel__controls button:hover { background: #26271f; color: #fff; }
 @media (prefers-reduced-motion: no-preference) { .review-slide:not([hidden]) { animation: review-enter .6s cubic-bezier(.2,.7,.2,1) both; } @keyframes review-enter { from { opacity: 0; transform: translateX(25px); } to { opacity: 1; transform: translateX(0); } } }
+
+/* Цветная карточка меняется вместе с отзывом. */
+.reviews-carousel__slides { margin-block: 28px; }
+.review-slide { position: relative; margin: 0; max-width: none; min-height: 220px; padding: clamp(24px, 4vw, 48px); border: 1px solid #6f5636; background: #faf2dd; color: #25271f; box-shadow: 8px 8px 0 #9c3d2c; }
+.review-slide p { max-width: 24ch; }
+.reviews-carousel[data-slide="1"] .review-slide { background: #dce8d9; box-shadow: 8px 8px 0 #446d57; }
+.reviews-carousel[data-slide="2"] .review-slide { background: #dce5f1; box-shadow: 8px 8px 0 #405e8a; }
+@media (prefers-reduced-motion: no-preference) {
+  .review-slide:not([hidden]) { animation: review-card-enter .7s cubic-bezier(.18,.75,.22,1) both; }
+  @keyframes review-card-enter { from { opacity: 0; transform: translateX(40px) rotate(2deg) scale(.96); } to { opacity: 1; transform: translateX(0) rotate(0) scale(1); } }
+}
