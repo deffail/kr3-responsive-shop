@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оформление заявки — Оттиск</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script defer src="js/shop.js">
+</script>
+<script defer src="js/collection.js"></script>
+</head>
+<body id="top" class="page-order">
+<a class="skip" href="#main">К содержанию</a>
+<header>
+<div class="wrap mast">
+<a href="index.html" class="brand">
+<i aria-hidden="true">◉</i> Оттиск</a>
+<nav aria-label="Основная навигация">
+<a href="index.html">Главная</a>
+<a href="catalog.html">Каталог</a>
+<a href="about.html">О нас</a>
+<a href="contacts.html">Контакты</a>
+</nav>
+<a class="cart-link" href="cart.html">Корзина <span data-count>0</span></a>
+<a class="reserve" href="order.html">Заявка ↗</a>
+</div>
+</header>
+<main class="wrap" id="main">
+<small>ЗАКАЗ ПОСТЕРА</small>
+<h1>Ваша заявка</h1>
+<p>Выберите лист и укажите контакт для связи. Это учебная форма без отправки данных.</p>
+<form class="checkout" id="checkout">
+<label>Постер<select name="print">
+<option value="1" data-price="1800">Прилив · A3 · 1 800 ₽</option>
+<option value="2" data-price="1200">Арка · A4 · 1 200 ₽</option>
+<option value="3" data-price="1800">Орбита · A3 · 1 800 ₽</option>
+<option value="4" data-price="1200">Каскад · A4 · 1 200 ₽</option>
+<option value="5" data-price="1800">Дюна · A3 · 1 800 ₽</option>
+<option value="6" data-price="1200">Эхо · A4 · 1 200 ₽</option>
+</select>
+</label>
+<label>Количество<input type="number" name="qty" value="1" min="1" max="20" required>
+</label>
+<label>Имя<input name="name" autocomplete="given-name" required pattern=".*[^ ].*" maxlength="80">
+</label>
+<label>Электронная почта<input type="email" name="email" autocomplete="email" required>
+</label>
+<label>Получение<select name="delivery"><option>Самовывоз</option><option>Курьер</option></select></label><label class="wide">Комментарий к заказу<textarea name="comment" rows="3">
+</textarea>
+</label>
+<strong id="total">
+</strong>
+<button class="button">Оформить заявку</button>
+</form>
+<p role="status" id="receipt">
+</p>
+<section class="paper-guide"><img loading="lazy" src="images/3-800.webp" alt="Лист «Каскад» из серии «Форма и ритм»" width="800" height="600"><div><h2>Подберите пару к постеру</h2><p>Для композиции из двух листов выберите работы одинакового формата. В корзине можно оформить несколько сюжетов одной заявкой.</p><a href="catalog.html">Посмотреть всю серию →</a></div></section></main>
+<footer><div class="wrap"><div class="footer-grid"><div><a class="brand" href="index.html">◉ Оттиск</a><p>Авторская графика, бумага и цвет.<br>Московская студия ризографии.</p></div><div><h2>Магазин</h2><a href="catalog.html">Каталог постеров</a><a href="about.html">О студии</a><a href="account.html">Личный кабинет</a></div><div class="footer-buy"><h2>Покупателям</h2><a href="service.html">Доставка и оплата</a><a href="service.html#returns">Обмен и возврат</a><a href="contacts.html#feedback">Задать вопрос</a></div><div><h2>Мастерская</h2><a href="about.html#map">Москва, район Восточный, Западная улица, 1 ↗</a><a href="tel:+79260320934">+7 (926) 032-09-34</a><span>Вт–сб, 12:00–19:00</span><a href="mailto:itrochin19@gmail.com">itrochin19@gmail.com</a><span class="socials"><a role="link" aria-disabled="true" title="Ссылка пока не подключена">VK</a> · <a role="link" aria-disabled="true" title="Ссылка пока не подключена">Telegram</a></span></div></div><div class="footer-base"><span>© 2026 Студия «Оттиск». Все права защищены.</span><a href="#top">Наверх ↑</a></div></div></footer><a class="back-top" href="#top" aria-label="Наверх страницы" title="Наверх" hidden><span aria-hidden="true">◉</span><small>Вверх</small></a>
+</body>
+</html>
+

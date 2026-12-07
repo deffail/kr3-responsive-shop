@@ -102,9 +102,11 @@ orderForm.addEventListener("submit", event => {
     return;
   }
   const product = selectedProductInput.value;
+  addRecord(product + " · быстрый заказ");
   orderForm.reset();
   clearErrors();
   orderDialog.close();
   successMessage.textContent = `Заявка на «${product}» заполнена успешно. Это учебный проект: данные не отправлены.`;
   successMessage.scrollIntoView({ block: "nearest" });
 });
+
