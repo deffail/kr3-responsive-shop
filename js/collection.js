@@ -41,6 +41,7 @@ function renderCollection() {
     const active = collection.favorites.includes(button.dataset.fav);
     button.setAttribute("aria-pressed", active);
     button.textContent = active ? "В избранном ✓" : "В избранное";
+    button.setAttribute("aria-label", button.textContent + ": " + prints[button.dataset.fav][0]);
   });
   list("#favorites", collection.favorites.map(productLink), "Пока нет избранных листов.");
   list("#history", collection.history, "Оформленные заявки появятся здесь.");
@@ -77,6 +78,7 @@ function changeQuantity(id, delta) {
 document.querySelectorAll("[data-add]").forEach(button => button.addEventListener("click", () => {
   changeQuantity(button.dataset.add, 1);
   button.textContent = "В корзине · " + collection.cart[button.dataset.add];
+  button.setAttribute("aria-label", button.textContent + ": " + prints[button.dataset.add][0]);
 }));
 document.querySelectorAll("[data-fav]").forEach(button => button.addEventListener("click", () => {
   const id = button.dataset.fav;
