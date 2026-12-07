@@ -361,3 +361,18 @@ html {
     opacity: 0.55;
   }
 }
+
+/* Мобильный футер */
+@media (max-width: 767px) {
+  .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px 16px; }
+  .footer-grid > div:first-child { grid-column: 1 / -1; align-items: center; text-align: center; }
+  .footer-grid > div:nth-child(2) { grid-column: 1; grid-row: 2; }
+  .footer-grid .footer-buy { grid-column: 1; grid-row: 3; }
+  .footer-grid > div:last-child { grid-column: 2; grid-row: 2 / span 2; min-width: 0; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button, .quick { transition: background-color .2s ease, transform .2s ease, border-color .2s ease; }
+  .button:active, .quick:active { transform: scale(.97); }
+  .hero figure { animation: hero-appear .6s ease-out both; }
+  @keyframes hero-appear { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+}
