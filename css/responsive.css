@@ -396,3 +396,38 @@ html {
   .account-panel, .cart-picks a { transition: transform .22s ease, box-shadow .22s ease; }
   @media (hover: hover) { .account-panel:hover, .cart-picks a:hover { transform: translateY(-3px); box-shadow: 0 8px 20px #26271f1a; } }
 }
+
+/* Подвал и навигация */
+.footer-grid { column-gap: 30px; row-gap: 28px; }
+.footer-brand .brand { font-size: 40px; }
+.footer-brand p { color: #e4dccb; max-width: 28ch; }
+.footer-grid h2 { color: #e7bd77; }
+.footer-catalog { display: inline-block; border-bottom: 1px solid #e7bd77; padding-bottom: 5px; }
+.footer-grid a { line-height: 1.45; }
+@media (min-width: 768px) {
+  .footer-grid { grid-template-columns: 1.3fr 1fr 1fr 1.35fr; }
+  .footer-grid > div:first-child, .footer-grid .footer-buy, .footer-grid > div:last-child { grid-column: auto; grid-row: auto; }
+}
+@media (max-width: 767px) {
+  .footer-brand { align-items: center; text-align: center; }
+  .footer-brand .brand { font-size: 38px; }
+  .footer-grid > div:last-child { grid-column: 2; grid-row: 2 / span 2; }
+  .footer-grid a { overflow-wrap: anywhere; }
+}
+/* Движение напоминает появление и смещение слоёв печати. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-index .intro h1 { animation: ink-arrive .75s cubic-bezier(.2,.7,.2,1) both; }
+  .page-index .hero figure { animation: paper-arrive .85s cubic-bezier(.2,.7,.2,1) both; }
+  .product-card img { transition: transform .45s cubic-bezier(.2,.7,.2,1), filter .45s ease; }
+  .product-card a { overflow: hidden; }
+  .button, .quick, .footer-grid a { transition: transform .25s ease, background-color .25s ease, color .25s ease, box-shadow .25s ease; }
+  .button:active, .quick:active { transform: scale(.96); }
+  @media (hover: hover) {
+    .product-card:hover img, .product-card:focus-within img { transform: scale(1.055) rotate(-1deg); filter: saturate(1.08); }
+    .button:hover { transform: translateY(-3px); box-shadow: 4px 5px 0 #ac3923; }
+    .quick:hover { transform: translateY(-2px); }
+    .footer-grid a:hover { color: #ffd78b; transform: translateX(4px); }
+  }
+  @keyframes ink-arrive { from { opacity: 0; transform: translateY(20px); letter-spacing: -.08em; } to { opacity: 1; transform: translateY(0); } }
+  @keyframes paper-arrive { from { opacity: 0; transform: translateY(28px) rotate(2deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
+}
