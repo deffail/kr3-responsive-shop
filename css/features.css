@@ -1,6 +1,6 @@
 .support-widget { position: fixed; right: 0; bottom: calc(78px + env(safe-area-inset-bottom)); z-index: 3; }
 .support-launch { min-height: 44px; padding: 8px 14px; border: 1px solid var(--ink); border-right: 0; border-radius: 12px 0 0 12px; background: var(--ink); color: var(--paper); cursor: pointer; font-weight: 700; }
-.support-panel { position: absolute; right: 12px; bottom: calc(100% + 10px); width: min(390px, calc(100vw - 24px)); padding: 16px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); box-shadow: 0 10px 24px #0004; max-height: calc(100dvh - 144px); overflow: auto; }
+.support-panel { position: fixed; inset-inline: 12px; bottom: calc(132px + env(safe-area-inset-bottom)); max-width: 390px; margin-inline-start: auto; padding: 16px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); box-shadow: 0 10px 24px #0004; max-height: calc(100dvh - 144px); overflow: auto; }
 .support-heading, .wall-preview__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .support-heading h2 { font-size: 24px; }
 .support-panel form { display: flex; flex-wrap: wrap; gap: 8px; }
