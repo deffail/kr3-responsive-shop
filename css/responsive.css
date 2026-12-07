@@ -63,3 +63,11 @@ html { scroll-padding-top: 125px; }
   .product-card img { transition: transform .28s ease; }
   @keyframes stamp-in { from { opacity: 0; transform: translateY(8px) rotate(-12deg); } to { opacity: 1; transform: none; } }
 }
+
+/* Подсказка о серии и удобные элементы на небольшом экране. */
+.hero-details { font-size: 14px; font-weight: 600; }
+@media (max-width: 767px) {
+  .intro .button { width: 100%; }
+  .catalog-layout fieldset { padding-block: 8px; }
+  .order-dialog__close { flex-shrink: 0; }
+}

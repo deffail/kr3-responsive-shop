@@ -35,8 +35,9 @@
 <h1>Искусство<br>
 <em>малым</em>
 <br>тиражом.</h1>
-<p>Авторские постеры, напечатанные на ризографе. Шесть листов о ритме, цвете и движении.</p>
-<a class="button" href="catalog.html">Смотреть каталог ↗</a>
+<p>Авторские ризографические постеры для пространства, в котором хочется быть. Шесть сюжетов о ритме, цвете и движении.</p>
+<a class="button" href="catalog.html">Выбрать постер ↗</a>
+<p class="hero-details">Форматы A3 и A4 · от 1 200 ₽ · плотная бумага 240 г/м²</p>
 </div>
 <figure>
 <picture>
@@ -201,12 +202,12 @@
             inputmode="tel"
             autocomplete="tel"
             placeholder="+7 (900) 000-00-00"
-            pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
+            pattern="(?=(?:\D*\d){10,15}\D*$)\+?[0-9 ()\-]{10,22}"
             required
           />
           <span class="order-form__error" id="order-phone-error">
 </span>
-          <small class="order-form__hint" id="order-phone-hint">Формат: +7 (900) 000-00-00</small>
+          <small class="order-form__hint" id="order-phone-hint">Например: +7 900 000-00-00</small>
         </div>
 
         <div class="order-form__field">

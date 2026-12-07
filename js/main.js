@@ -19,7 +19,7 @@ function validateField(field) {
   } else if (field.validity.typeMismatch) {
     message = "Введите e-mail в формате name@example.com.";
   } else if (field.validity.patternMismatch) {
-    message = "Введите телефон в формате +7 (900) 000-00-00.";
+    message = "Введите телефон: от 10 до 15 цифр, например +7 900 000-00-00.";
   } else if (!field.validity.valid) {
     message = "Проверьте значение этого поля.";
   }

@@ -214,12 +214,12 @@
             inputmode="tel"
             autocomplete="tel"
             placeholder="+7 (900) 000-00-00"
-            pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
+            pattern="(?=(?:\D*\d){10,15}\D*$)\+?[0-9 ()\-]{10,22}"
             required
           />
           <span class="order-form__error" id="order-phone-error">
 </span>
-          <small class="order-form__hint" id="order-phone-hint">Формат: +7 (900) 000-00-00</small>
+          <small class="order-form__hint" id="order-phone-hint">Например: +7 900 000-00-00</small>
         </div>
 
         <div class="order-form__field">
