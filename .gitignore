@@ -15,3 +15,5 @@ Thumbs.db
 #Переменные окружения
 .env
 .env.*
+/data/
+/ottisk.exe

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Поддержка · Оттиск</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css?v=14">
+  <link rel="stylesheet" href="css/features.css">
+  <script defer src="js/api.js"></script>
+  <script defer src="js/support-desk.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <a href="index.html">← В магазин</a>
+    <h1>Панель поддержки</h1>
+    <form id="support-login" class="checkout">
+      <label>Ключ оператора<input type="password" name="token" autocomplete="off" required></label>
+      <button class="button">Открыть панель</button>
+    </form>
+    <p id="support-status" role="status"></p>
+    <label for="support-threads">Диалог</label>
+    <select id="support-threads" disabled><option>Выбрать диалог</option></select>
+    <div class="chat-messages" id="support-log" role="log" aria-label="Сообщения"></div>
+    <form id="support-reply" class="checkout" hidden>
+      <label>Ответ<input name="message" required maxlength="500"></label>
+      <button class="button">Ответить</button>
+    </form>
+  </main>
+</body>
+</html>

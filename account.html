@@ -16,7 +16,12 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/responsive.css?v=11" />
     <script defer src="js/shop.js?v=9"></script>
-    <script defer src="js/collection.js"></script>
+    <link rel="stylesheet" href="css/features.css?v=1" />
+    <script defer src="js/backend-mode.js?v=1"></script>
+    <script defer src="js/api.js?v=1"></script>
+    <script defer src="js/support-chat.js?v=1"></script>
+    <script defer src="js/print-studio.js?v=1"></script>
+    <script defer src="js/collection.js?v=2"></script>
   </head>
   <body id="top" class="page-account">
     <a class="skip" href="#main">К содержанию</a>
@@ -46,9 +51,33 @@
       </div>
     </header>
     <main class="wrap" id="main">
+      <p class="shop-status" id="shop-status" role="status" hidden></p>
       <small>МОЯ КОЛЛЕКЦИЯ</small>
       <h1>Личный кабинет</h1>
       <p class="account-intro">Ваши избранные постеры и заявки собраны здесь.</p>
+      <section aria-labelledby="access-heading">
+        <h2 class="visually-hidden" id="access-heading">Доступ к аккаунту</h2>
+        <div id="account-auth" class="auth-forms" hidden>
+          <form class="checkout" data-auth="login">
+            <h3>Войти</h3>
+            <label>Электронная почта<input type="email" name="email" autocomplete="username" required></label>
+            <label>Пароль<input type="password" name="password" autocomplete="current-password" maxlength="256" required></label>
+            <button type="submit" class="button">Войти</button>
+          </form>
+          <form class="checkout" data-auth="register">
+            <h3>Создать аккаунт</h3>
+            <label>Имя<input name="name" autocomplete="given-name" maxlength="60" required></label>
+            <label>Электронная почта<input type="email" name="email" autocomplete="username" required></label>
+            <label>Пароль от 8 символов<input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="256" required></label>
+            <button type="submit" class="button">Зарегистрироваться</button>
+          </form>
+        </div>
+        <div id="account-signed-in" hidden>
+          <strong tabindex="-1" id="session-email"></strong>
+          <button type="button" class="quick" id="account-logout">Выйти</button>
+        </div>
+        <p id="auth-status" role="status"></p>
+      </section>
       <div class="account-layout">
         <section class="account-panel account-profile">
           <small>ВАШ ПРОФИЛЬ</small>
