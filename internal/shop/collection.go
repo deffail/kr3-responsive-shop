@@ -1,12 +1,16 @@
 package shop
 
 import (
+	"errors"
 	"net/http"
 	"slices"
 	"strconv"
 	"strings"
 	"time"
 	"unicode/utf8"
+
+	"ottisk/internal/model"
+	"ottisk/internal/storage/sqlite"
 )
 
 var products = [...]struct {
@@ -17,44 +21,39 @@ var products = [...]struct {
 	{"Эхо", 1200}, {"Зенит", 1800}, {"Сад", 1200}, {"Горизонт", 1800},
 }
 
-func containsFavorite(list []string, id string) bool { return slices.Contains(list, id) }
-
-func collectionFor(db *database, id string) collection {
-	c := db.Collections[id]
-	if c.Cart == nil {
-		c.Cart = map[string]int{}
-	}
-	if c.Favorites == nil {
-		c.Favorites = []string{}
-	}
-	if c.History == nil {
-		c.History = []string{}
-	}
-	return c
-}
-
-func (s *server) sendCollection(w http.ResponseWriter, id string) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	c := collectionFor(&s.db, id)
+func sendCollection(w http.ResponseWriter, id string, c model.Collection) {
 	total, count := 0, 0
 	for key, q := range c.Cart {
-		i, _ := strconv.Atoi(key)
-		total += products[i].price * q
-		count += q
+		if i, err := strconv.Atoi(key); err == nil && i >= 0 && i < len(products) {
+			total += products[i].price * q
+			count += q
+		}
+	}
+	email, signedIn := strings.CutPrefix(id, "user:")
+	if !signedIn {
+		email = ""
 	}
 	sendJSON(w, 200, struct {
-		collection
+		model.Collection
 		Email string `json:"email"`
 		Total int    `json:"total"`
 		Count int    `json:"count"`
-	}{c, s.db.Accounts[strings.TrimPrefix(id, "user:")].Email, total, count})
+	}{c, email, total, count})
 }
 
 func (s *server) getCollection(w http.ResponseWriter, r *http.Request) {
-	if id, ok := s.guest(w, r); ok {
-		s.sendCollection(w, id)
+	var id string
+	var c model.Collection
+	if err := s.withOwner(w, r, true, func(tx *sqlite.Tx, owner string) error {
+		id = owner
+		var err error
+		c, err = tx.Collection(id)
+		return err
+	}); err != nil {
+		internalError(w, err)
+		return
 	}
+	sendCollection(w, id, c)
 }
 
 type collectionUpdate struct {
@@ -63,6 +62,8 @@ type collectionUpdate struct {
 	Delta   int    `json:"delta"`
 	Text    string `json:"text"`
 }
+
+var errEmptyCart = errors.New("empty cart")
 
 func (s *server) updateCollection(w http.ResponseWriter, r *http.Request) {
 	var data collectionUpdate
@@ -98,18 +99,15 @@ func (s *server) updateCollection(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	id, ok := s.mutationOwner(w, r)
-	if !ok {
-		return
-	}
-	empty, expired := false, false
-	err := s.change(func(db *database) bool {
-		// If another request signed out while this request was running, do not update the old account.
-		if key := sessionKey(r); key != "" && owner(db, r) != id {
-			expired = true
-			return false
+	var id string
+	var c model.Collection
+	err := s.withOwner(w, r, false, func(tx *sqlite.Tx, owner string) error {
+		id = owner
+		var err error
+		c, err = tx.Collection(id)
+		if err != nil {
+			return err
 		}
-		c := collectionFor(db, id)
 		switch data.Action {
 		case "cart":
 			q := min(20, c.Cart[data.Product]+data.Delta)
@@ -118,20 +116,23 @@ func (s *server) updateCollection(w http.ResponseWriter, r *http.Request) {
 			} else {
 				c.Cart[data.Product] = q
 			}
+			return tx.SetCartItem(id, data.Product, q)
 		case "favorite":
 			if i := slices.Index(c.Favorites, data.Product); i >= 0 {
 				c.Favorites = slices.Delete(c.Favorites, i, i+1)
 			} else {
 				c.Favorites = append(c.Favorites, data.Product)
 			}
+			return tx.ReplaceFavorites(id, c.Favorites)
 		case "nickname":
 			c.Nickname = data.Text
+			return tx.SetNickname(id, c.Nickname)
 		case "record":
 			c.History = record(c.History, data.Text)
+			return tx.ReplaceHistory(id, c.History)
 		case "checkout":
 			if len(c.Cart) == 0 {
-				empty = true
-				return false
+				return errEmptyCart
 			}
 			var items []string
 			for i, product := range products {
@@ -141,23 +142,23 @@ func (s *server) updateCollection(w http.ResponseWriter, r *http.Request) {
 			}
 			c.History = record(c.History, strings.Join(items, ", ")+" · "+data.Text)
 			clear(c.Cart)
+			if err := tx.ReplaceHistory(id, c.History); err != nil {
+				return err
+			}
+			return tx.ClearCart(id)
 		}
-		db.Collections[id] = c
-		return true
+		return errors.New("unhandled collection action")
 	})
-	if err != nil {
-		internalError(w, err)
-		return
-	}
-	if expired {
+	switch {
+	case errors.Is(err, errExpiredSession):
 		fail(w, http.StatusUnauthorized, "Сессия истекла. Обновите страницу.")
-		return
-	}
-	if empty {
+	case errors.Is(err, errEmptyCart):
 		fail(w, 409, "Корзина пуста.")
-		return
+	case err != nil:
+		internalError(w, err)
+	default:
+		sendCollection(w, id, c)
 	}
-	s.sendCollection(w, id)
 }
 
 func record(history []string, note string) []string {

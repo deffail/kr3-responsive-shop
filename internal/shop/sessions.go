@@ -4,8 +4,12 @@ import (
 	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
+	"errors"
 	"net/http"
 	"time"
+
+	"ottisk/internal/model"
+	"ottisk/internal/storage/sqlite"
 )
 
 func randomToken() string {
@@ -33,22 +37,12 @@ func sessionKey(r *http.Request) string {
 	return tokenHash(c.Value)
 }
 
-func owner(db *database, r *http.Request) string {
-	sess := db.Sessions[sessionKey(r)]
-	if time.Now().Before(sess.Expires) {
-		return sess.Owner
-	}
-	return ""
-}
-
-func makeSession(db *database, id, token string) {
+func makeSession(tx *sqlite.Tx, id, token string) error {
 	now := time.Now()
-	for key, sess := range db.Sessions {
-		if !now.Before(sess.Expires) {
-			delete(db.Sessions, key)
-		}
+	if err := tx.DeleteExpiredSessions(now); err != nil {
+		return err
 	}
-	db.Sessions[tokenHash(token)] = session{id, now.Add(30 * 24 * time.Hour)}
+	return tx.AddSession(tokenHash(token), model.Session{Owner: id, Expires: now.Add(30 * 24 * time.Hour)})
 }
 
 func (s *server) writeSession(w http.ResponseWriter, r *http.Request, token string) {
@@ -62,38 +56,31 @@ func (s *server) writeSession(w http.ResponseWriter, r *http.Request, token stri
 	})
 }
 
-func (s *server) guest(w http.ResponseWriter, r *http.Request) (string, bool) {
-	s.mu.Lock()
-	id := owner(&s.db, r)
-	s.mu.Unlock()
-	if id != "" {
-		return id, true
-	}
+var errExpiredSession = errors.New("expired session")
 
-	token := randomToken()
-	id = "guest:" + randomToken()
-	err := s.change(func(db *database) bool {
-		makeSession(db, id, token)
-		return true
+// withOwner validates or creates a session in the same transaction as the action.
+func (s *server) withOwner(w http.ResponseWriter, r *http.Request, refresh bool, action func(*sqlite.Tx, string) error) error {
+	key := sessionKey(r)
+	var newToken string
+	err := s.store.Run(r.Context(), func(tx *sqlite.Tx) error {
+		id, err := tx.Owner(key, time.Now())
+		if err != nil {
+			return err
+		}
+		if id == "" {
+			if key != "" && !refresh {
+				return errExpiredSession
+			}
+			id = "guest:" + randomToken()
+			newToken = randomToken()
+			if err := makeSession(tx, id, newToken); err != nil {
+				return err
+			}
+		}
+		return action(tx, id)
 	})
-	if err != nil {
-		internalError(w, err)
-		return "", false
+	if err == nil && newToken != "" {
+		s.writeSession(w, r, newToken)
 	}
-	s.writeSession(w, r, token)
-	return id, true
-}
-
-func (s *server) mutationOwner(w http.ResponseWriter, r *http.Request) (string, bool) {
-	s.mu.Lock()
-	id := owner(&s.db, r)
-	s.mu.Unlock()
-	if id != "" {
-		return id, true
-	}
-	if sessionKey(r) != "" {
-		fail(w, http.StatusUnauthorized, "Сессия истекла. Обновите страницу.")
-		return "", false
-	}
-	return s.guest(w, r)
+	return err
 }

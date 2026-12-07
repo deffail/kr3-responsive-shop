@@ -20,7 +20,7 @@ func TestShopFlow(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(web, "index.html"), []byte("<h1>Оттиск</h1>"), 0600); err != nil {
 		t.Fatal(err)
 	}
-	db := filepath.Join(root, "data", "ottisk.json")
+	db := filepath.Join(root, "data", "ottisk.sqlite")
 	const token = "test-operator-key-not-a-production-key"
 	handler, public, err := Open(db, web, token, false)
 	if err != nil {
@@ -59,6 +59,7 @@ func TestShopFlow(t *testing.T) {
 
 	check(request("GET", "/", "", 200, false), "Оттиск")
 	request("GET", "/data/ottisk.json", "", 404, false)
+	request("GET", "/data/ottisk.sqlite", "", 404, false)
 	check(request("GET", "/js/backend-mode.js", "", 200, false), "ottiskBackend = true")
 	request("GET", "/api/session", "", 200, false)
 	guestCookie := cookie
@@ -83,6 +84,9 @@ func TestShopFlow(t *testing.T) {
 	request("POST", "/api/support", string(payload), 200, true)
 	check(request("GET", "/api/chat", "", 200, false), "Да, есть.")
 
+	if err := public.Close(); err != nil {
+		t.Fatal(err)
+	}
 	reopened, files, err := Open(db, web, token, false)
 	if err != nil {
 		t.Fatal(err)

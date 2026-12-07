@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"crypto/subtle"
 	"encoding/hex"
+	"errors"
 	"net"
 	"net/http"
 	"net/mail"
@@ -12,6 +13,9 @@ import (
 	"strings"
 	"time"
 	"unicode/utf8"
+
+	"ottisk/internal/model"
+	"ottisk/internal/storage/sqlite"
 )
 
 type credentials struct {
@@ -69,6 +73,8 @@ func (s *server) readCredentials(w http.ResponseWriter, r *http.Request) (creden
 	return data, true
 }
 
+var errAccountExists = errors.New("account exists")
+
 func (s *server) register(w http.ResponseWriter, r *http.Request) {
 	data, ok := s.readCredentials(w, r)
 	if !ok {
@@ -80,31 +86,34 @@ func (s *server) register(w http.ResponseWriter, r *http.Request) {
 	}
 
 	salt := randomToken()
-	user := account{data.Email, salt, passwordHash(data.Password, salt)}
+	user := model.Account{Email: data.Email, Salt: salt, Hash: passwordHash(data.Password, salt)}
 	token := randomToken()
-	exists := false
-	err := s.change(func(db *database) bool {
-		if _, exists = db.Accounts[data.Email]; exists {
-			return false
+	id := "user:" + user.Email
+	c := model.EmptyCollection()
+	c.Nickname = data.Name
+	err := s.store.Run(r.Context(), func(tx *sqlite.Tx) error {
+		existing, err := tx.Account(user.Email)
+		if err != nil {
+			return err
 		}
-		db.Accounts[data.Email] = user
-		id := "user:" + data.Email
-		c := collectionFor(db, id)
-		c.Nickname = data.Name
-		db.Collections[id] = c
-		signIn(db, r, id, token)
-		return true
+		if existing.Email != "" {
+			return errAccountExists
+		}
+		if err := tx.AddAccount(user.Email, user); err != nil {
+			return err
+		}
+		return signIn(tx, r, id, token, &c)
 	})
+	if errors.Is(err, errAccountExists) {
+		fail(w, 409, "Аккаунт с такой почтой уже есть.")
+		return
+	}
 	if err != nil {
 		internalError(w, err)
 		return
 	}
-	if exists {
-		fail(w, 409, "Аккаунт с такой почтой уже есть.")
-		return
-	}
 	s.writeSession(w, r, token)
-	s.sendCollection(w, "user:"+data.Email)
+	sendCollection(w, id, c)
 }
 
 func (s *server) login(w http.ResponseWriter, r *http.Request) {
@@ -113,59 +122,78 @@ func (s *server) login(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	s.mu.Lock()
-	user, exists := s.db.Accounts[data.Email]
-	s.mu.Unlock()
+	var user model.Account
+	if err := s.store.Run(r.Context(), func(tx *sqlite.Tx) error {
+		var err error
+		user, err = tx.Account(data.Email)
+		return err
+	}); err != nil {
+		internalError(w, err)
+		return
+	}
 	valid := subtle.ConstantTimeCompare([]byte(passwordHash(data.Password, user.Salt)), []byte(user.Hash))
-	if !exists || valid != 1 {
+	if user.Email == "" || valid != 1 {
 		fail(w, 401, "Неверная почта или пароль.")
 		return
 	}
 
 	token := randomToken()
 	id := "user:" + data.Email
-	if err := s.change(func(db *database) bool {
-		signIn(db, r, id, token)
-		return true
+	var c model.Collection
+	if err := s.store.Run(r.Context(), func(tx *sqlite.Tx) error {
+		var err error
+		c, err = tx.Collection(id)
+		if err != nil {
+			return err
+		}
+		return signIn(tx, r, id, token, &c)
 	}); err != nil {
 		internalError(w, err)
 		return
 	}
 	s.writeSession(w, r, token)
-	s.sendCollection(w, id)
+	sendCollection(w, id, c)
 }
 
-func signIn(db *database, r *http.Request, id, token string) {
-	old := owner(db, r)
+func signIn(tx *sqlite.Tx, r *http.Request, id, token string, own *model.Collection) error {
+	key := sessionKey(r)
+	old, err := tx.Owner(key, time.Now())
+	if err != nil {
+		return err
+	}
 	if strings.HasPrefix(old, "guest:") {
-		guest := collectionFor(db, old)
-		own := collectionFor(db, id)
+		guest, err := tx.Collection(old)
+		if err != nil {
+			return err
+		}
 		for product, qty := range guest.Cart {
 			own.Cart[product] = min(20, own.Cart[product]+qty)
 		}
 		for _, product := range guest.Favorites {
-			if !containsFavorite(own.Favorites, product) {
+			if !slices.Contains(own.Favorites, product) {
 				own.Favorites = append(own.Favorites, product)
 			}
 		}
 		own.History = append(guest.History, own.History...)
-		db.Collections[id] = own
-		delete(db.Collections, old)
-		chat := append(db.Chats[id], db.Chats[old]...)
-		if len(chat) > 0 {
-			slices.SortStableFunc(chat, func(a, b message) int { return a.Time.Compare(b.Time) })
-			db.Chats[id] = chat[max(0, len(chat)-150):]
-			delete(db.Chats, old)
+		if err := tx.DeleteCollection(old); err != nil {
+			return err
+		}
+		if err := mergeGuestChat(tx, old, id); err != nil {
+			return err
 		}
 	}
-	delete(db.Sessions, sessionKey(r))
-	makeSession(db, id, token)
+	if err := tx.ReplaceCollection(id, *own); err != nil {
+		return err
+	}
+	if err := tx.DeleteSession(key); err != nil {
+		return err
+	}
+	return makeSession(tx, id, token)
 }
 
 func (s *server) logout(w http.ResponseWriter, r *http.Request) {
-	if err := s.change(func(db *database) bool {
-		delete(db.Sessions, sessionKey(r))
-		return true
+	if err := s.store.Run(r.Context(), func(tx *sqlite.Tx) error {
+		return tx.DeleteSession(sessionKey(r))
 	}); err != nil {
 		internalError(w, err)
 		return

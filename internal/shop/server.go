@@ -1,6 +1,7 @@
 package shop
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"io/fs"
@@ -8,12 +9,28 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"time"
+
+	"ottisk/internal/storage/sqlite"
 )
 
 type attempts struct {
 	count int
 	until time.Time
+}
+
+type server struct {
+	store        *sqlite.Store
+	public       *os.Root
+	secureCookie bool
+	supportToken string
+	limitsMu     sync.Mutex
+	limits       map[string]attempts
+}
+
+func (s *server) Close() error {
+	return errors.Join(s.store.Close(), s.public.Close())
 }
 
 // Open wires the store to the HTTP handlers and limits file serving to the public site.
@@ -26,14 +43,16 @@ func Open(dataPath, webDir, supportToken string, secureCookie bool) (http.Handle
 		public.Close()
 		return nil, nil, fmt.Errorf("витрина в %s: %w", webDir, err)
 	}
-	s, err := openServer(dataPath, supportToken)
+	store, err := sqlite.Open(dataPath)
 	if err != nil {
 		public.Close()
 		return nil, nil, err
 	}
-	s.public = public
-	s.secureCookie = secureCookie
-	return s.handler(), public, nil
+	s := &server{
+		store: store, public: public, secureCookie: secureCookie,
+		supportToken: supportToken, limits: make(map[string]attempts),
+	}
+	return s.handler(), s, nil
 }
 
 func (s *server) handler() http.Handler {
