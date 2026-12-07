@@ -13,7 +13,7 @@
       href="https://deffail.github.io/kr3-responsive-shop/contacts.html"
     />
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/responsive.css?v=6" />
+    <link rel="stylesheet" href="css/responsive.css?v=7" />
     <script defer src="js/shop.js"></script>
     <script defer src="js/collection.js"></script>
   </head>
@@ -27,8 +27,16 @@
         <nav aria-label="Основная навигация">
           <a href="index.html">Главная</a>
           <a href="catalog.html">Каталог</a>
-          <a href="about.html">О нас</a>
-          <a aria-current="page" href="contacts.html">Контакты</a>
+          <details class="studio-menu">
+            <summary>О студии <span aria-hidden="true">⌄</span></summary>
+            <div class="studio-menu__panel">
+              <a href="about.html">О нас</a>
+              <a href="contacts.html" aria-current="page">Контакты</a>
+              <a href="service.html">Доставка и оплата</a>
+              <a href="index.html#faq">Частые вопросы</a>
+            </div>
+          </details>
+          <a href="account.html">Кабинет</a>
         </nav>
         <a class="cart-link" href="cart.html"
           >Корзина <span data-count>0</span></a
