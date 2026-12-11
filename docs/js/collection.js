@@ -128,28 +128,51 @@ function renderCollection() {
   }
   const basket = find("#basket");
   if (!basket) return;
+  const active = document.activeElement;
+  const restoreFocus = basket.contains(active) && active.dataset.basketDelta !== undefined;
+  let replacement;
   basket.replaceChildren();
   find("#cart-picks").hidden = entries.length > 0;
   let sum = 0;
   for (const [id, qty] of entries) {
-    sum += prints[id][1] * qty;
+    const lineTotal = prints[id][1] * qty;
+    sum += lineTotal;
     const row = document.createElement("div");
     row.className = "basket-row";
-    row.append(productLink(id), qty + " шт. · " + prints[id][1] * qty + " ₽");
-    for (const [label, delta] of [
-      ["Убрать один", -1],
-      ["Добавить один", 1],
-    ]) {
+    const link = productLink(id);
+    link.className = "basket-product";
+    const stepper = document.createElement("div");
+    stepper.className = "basket-stepper";
+    stepper.setAttribute("role", "group");
+    stepper.setAttribute("aria-label", "Количество: " + prints[id][0]);
+    const quantity = document.createElement("span");
+    quantity.className = "basket-quantity";
+    quantity.textContent = qty;
+    for (const [symbol, delta] of [["−", -1], ["+", 1]]) {
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = label;
+      button.textContent = symbol;
       button.className = "quick";
+      button.dataset.basketDelta = delta;
+      button.setAttribute("aria-label", (delta > 0 ? "Увеличить количество: " :
+        qty === 1 ? "Удалить из корзины: " : "Уменьшить количество: ") + prints[id][0]);
       button.disabled = delta > 0 && qty >= 20;
       button.addEventListener("click", () => changeQuantity(id, delta));
-      row.append(button);
+      if (restoreFocus && active.closest(".basket-row")?.dataset.product === id &&
+          (delta === Number(active.dataset.basketDelta) || (delta === -1 && qty >= 20))) {
+        if (!button.disabled) replacement = button;
+      }
+      stepper.append(button);
+      if (delta < 0) stepper.append(quantity);
     }
+    row.dataset.product = id;
+    const price = document.createElement("strong");
+    price.className = "basket-price";
+    price.textContent = lineTotal.toLocaleString("ru-RU") + " ₽";
+    row.append(link, stepper, price);
     basket.append(row);
   }
+  if (restoreFocus) (replacement || basket.querySelector(".basket-product") || find("#basket-title")).focus();
   find("#basket-total").textContent = entries.length
     ? "Итого " + (collection.total ?? sum).toLocaleString("ru-RU") + " ₽"
     : "Корзина пуста.";
@@ -243,14 +266,20 @@ find("#feedback-form")?.addEventListener("submit", (event) => {
     "Вопрос заполнен. В учебной версии сообщения не отправляются.";
   event.target.reset();
 });
-const orderForm = find("#checkout");
-const orderContact = orderForm ? [
-  [orderForm.elements.namedItem("name"), () => collection.nickname],
-  [orderForm.elements.namedItem("email"), () => collection.email],
-] : [];
 const editedOrderFields = new WeakSet();
-for (const [field] of orderContact) {
-  field.addEventListener("input", () => editedOrderFields.add(field));
+const orderContact = [];
+for (const form of document.querySelectorAll("#checkout, #basket-form")) {
+  const fields = [
+    [form.elements.namedItem("name"), () => collection.nickname],
+    [form.elements.namedItem("email"), () => collection.email],
+  ];
+  orderContact.push(...fields);
+  for (const [field] of fields) {
+    field.addEventListener("input", () => editedOrderFields.add(field));
+  }
+  form.addEventListener("reset", () => {
+    for (const [field] of fields) editedOrderFields.delete(field);
+  });
 }
 if (backend) {
   const operatorAccess = find("#operator-access");

@@ -23,6 +23,21 @@
 #account-signed-in { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 #session-email { overflow-wrap: anywhere; }
 .shop-status { padding: 12px; background: #e9c787; color: #26271f; }
+.cart-panel .basket-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(6.5rem, auto);
+  align-items: center;
+  gap: 12px 20px;
+}
+.basket-product { width: fit-content; overflow-wrap: anywhere; }
+.basket-stepper { display: grid; grid-template-columns: 44px 2.25em 44px; align-items: center; text-align: center; justify-self: start; }
+.basket-stepper .quick { width: 44px; height: 44px; min-height: 44px; padding: 0; font-size: 1.35rem; line-height: 1; }
+.basket-quantity, .basket-price { font-variant-numeric: tabular-nums; }
+.basket-price { justify-self: end; white-space: nowrap; }
+@media (max-width: 470px) {
+  .cart-panel .basket-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .basket-product { grid-column: 1 / -1; }
+}
 .print-studio > div { background: #e9e3d4; color: #26271f; border: 1px solid var(--line); padding: clamp(16px, 4vw, 36px); }
 .print-studio h2, .wall-preview h2 { font-size: clamp(24px, 4vw, 38px); }
 .wall-preview {
