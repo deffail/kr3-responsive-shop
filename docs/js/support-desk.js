@@ -6,26 +6,48 @@ const chooser = document.querySelector("#support-threads");
 const reply = document.querySelector("#support-reply");
 const log = document.querySelector("#support-log");
 const status = document.querySelector("#support-status");
+const workspace = document.querySelector("#support-workspace");
+const conversation = document.querySelector("#support-conversation");
+const empty = document.querySelector("#support-empty");
+const messageTime = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 let token = "";
 let thread = "";
 let chats = [];
 let timer;
 let version = "";
+let renderedThread = "";
 let threadList = "";
 let polling = false;
 function render() {
   const chat = chats.find((item) => item.id === thread);
   reply.hidden = !chat;
-  const next = JSON.stringify(chat?.messages || []);
+  log.hidden = !chat;
+  empty.hidden = Boolean(chat);
+  empty.textContent = chats.length ? "Выберите диалог, чтобы прочитать сообщения." : "Новых диалогов пока нет.";
+  conversation.textContent = chat ? chat.label : "Переписка";
+  const next = JSON.stringify([thread, chat?.messages]);
   if (next === version) return;
   version = next;
+  const previousScroll = log.scrollTop;
+  const followLatest = renderedThread !== thread || log.scrollHeight - log.clientHeight - previousScroll < 40;
+  renderedThread = thread;
   log.replaceChildren(...(chat?.messages || []).map((item) => {
     const row = document.createElement("p");
-    row.className = item.from === "support" ? "chat-visitor" : "chat-support";
-    row.textContent = (item.from === "support" ? "Оператор: " : "Посетитель: ") + item.text;
+    row.dataset.from = item.from;
+    const meta = document.createElement("span");
+    meta.className = "support-message__meta";
+    meta.textContent = item.from === "support" ? "Оператор" : "Посетитель";
+    const date = new Date(item.time);
+    if (!Number.isNaN(date.getTime())) {
+      const time = document.createElement("time");
+      time.dateTime = item.time;
+      time.textContent = messageTime.format(date);
+      meta.append(" · ", time);
+    }
+    row.append(meta, item.text);
     return row;
   }));
-  log.scrollTop = log.scrollHeight;
+  log.scrollTop = followLatest ? log.scrollHeight : previousScroll;
 }
 async function refresh() {
   if (polling) return;
@@ -47,12 +69,14 @@ async function refresh() {
       keyField.type = "password";
       login.hidden = true;
     }
-    status.textContent = chats.length ? "" : "Новых диалогов пока нет.";
+    workspace.hidden = false;
+    status.textContent = "";
     render();
   } catch (error) {
     if (error.status === 401) {
       token = "";
       login.hidden = false;
+      workspace.hidden = true;
       chats = [];
       thread = "";
       threadList = "";
@@ -98,7 +122,7 @@ reply.addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = reply.querySelector("button");
   const text = reply.elements.message.value.trim();
-  if (!text) return;
+  if (!text || button.disabled) return;
   const id = thread;
   button.disabled = true;
   try {

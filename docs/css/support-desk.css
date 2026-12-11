@@ -1,0 +1,69 @@
+.support-desk {
+  --desk-surface: #efeadd;
+  --desk-incoming: #dce8d9;
+  --desk-outgoing: #f0cf90;
+  max-width: 1240px;
+}
+html[data-theme="dark"] .support-desk {
+  --desk-surface: #2b322d;
+  --desk-incoming: #3a4b41;
+  --desk-outgoing: #594835;
+}
+.support-desk__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.support-desk h1 { font-size: clamp(32px, 5vw, 58px); margin-block: 16px 24px; }
+.support-desk #support-login { max-width: 520px; }
+.support-desk__workspace {
+  display: grid;
+  gap: 12px;
+}
+.support-desk__threads,
+.support-desk__chat {
+  min-width: 0;
+  padding: clamp(12px, 2vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--desk-surface);
+}
+.support-desk__threads label,
+.support-desk__reply label { display: block; font-weight: 700; }
+.support-desk__threads select { margin-top: 6px; min-height: 44px; }
+.support-desk__chat { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; }
+.support-desk__chat h2 { margin: 0; font-size: clamp(20px, 3vw, 30px); overflow-wrap: anywhere; }
+.support-desk #support-log {
+  height: clamp(260px, 53dvh, 640px);
+  max-height: none;
+  margin: 0;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--paper);
+  overscroll-behavior: contain;
+}
+.support-desk #support-log p {
+  max-width: min(80%, 58ch);
+  color: var(--ink);
+  background: var(--desk-incoming);
+}
+.support-desk #support-log [data-from="support"] { justify-self: end; background: var(--desk-outgoing); }
+.support-message__meta { display: block; margin-bottom: 4px; font-size: .78rem; font-weight: 700; }
+.support-desk__reply { display: grid; gap: 8px; align-items: end; }
+.support-desk__reply textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  resize: vertical;
+  font: inherit;
+}
+@media (min-width: 760px) {
+  .support-desk__workspace { grid-template-columns: minmax(210px, 24%) minmax(0, 1fr); gap: 16px; }
+  .support-desk__reply { grid-template-columns: minmax(0, 1fr) auto; }
+}
