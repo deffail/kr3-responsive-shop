@@ -1,4 +1,6 @@
 const login = document.querySelector("#support-login");
+const keyField = login.elements.namedItem("token");
+const loginButton = login.querySelector("button");
 const chooser = document.querySelector("#support-threads");
 const reply = document.querySelector("#support-reply");
 const log = document.querySelector("#support-log");
@@ -38,15 +40,24 @@ async function refresh() {
     if (!chats.some((chat) => chat.id === thread)) thread = "";
     chooser.value = thread;
     chooser.disabled = !chats.length;
-    login.hidden = true;
+    if (!login.hidden) {
+      login.reset();
+      login.hidden = true;
+    }
     status.textContent = chats.length ? "" : "Новых диалогов пока нет.";
     render();
   } catch (error) {
     if (error.status === 401) {
       token = "";
       login.hidden = false;
-      reply.hidden = true;
+      chats = [];
+      thread = "";
+      threadList = "";
+      chooser.replaceChildren(new Option("Выбрать диалог", ""));
       chooser.disabled = true;
+      reply.reset();
+      render();
+      keyField.focus();
     }
     status.textContent = error.message;
   } finally {
@@ -54,11 +65,21 @@ async function refresh() {
     if (token) timer = setTimeout(refresh, 2000);
   }
 }
-login.addEventListener("submit", (event) => {
+login.addEventListener("submit", async (event) => {
   event.preventDefault();
-  token = login.elements.token.value;
-  login.reset();
-  refresh();
+  if (polling) return;
+  token = keyField.value.trim();
+  if (!token) {
+    status.textContent = "Вставьте ключ оператора.";
+    keyField.focus();
+    return;
+  }
+  loginButton.disabled = true;
+  try {
+    await refresh();
+  } finally {
+    loginButton.disabled = false;
+  }
 });
 if (window.ottiskBackend) login.hidden = false;
 else status.textContent = "Панель оператора доступна при запуске магазина через Docker или Go.";

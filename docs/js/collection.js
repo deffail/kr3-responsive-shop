@@ -77,6 +77,12 @@ function list(selector, items, placeholder) {
   }
 }
 function renderCollection() {
+  for (const [field, value] of orderContact) {
+    if (!editedOrderFields.has(field) && (!field.value || field.value === field.dataset.profileValue)) {
+      field.value = value() || "";
+      field.dataset.profileValue = field.value;
+    }
+  }
   const entries = Object.entries(collection.cart);
   find("[data-count]").textContent = collection.count ?? entries.reduce((n, [, qty]) => n + qty, 0);
   document.querySelectorAll("[data-add]").forEach((button) => {
@@ -237,6 +243,15 @@ find("#feedback-form")?.addEventListener("submit", (event) => {
     "Вопрос заполнен. В учебной версии сообщения не отправляются.";
   event.target.reset();
 });
+const orderForm = find("#checkout");
+const orderContact = orderForm ? [
+  [orderForm.elements.namedItem("name"), () => collection.nickname],
+  [orderForm.elements.namedItem("email"), () => collection.email],
+] : [];
+const editedOrderFields = new WeakSet();
+for (const [field] of orderContact) {
+  field.addEventListener("input", () => editedOrderFields.add(field));
+}
 if (backend) {
   runCollection("session").catch(reportCollectionError);
   window.addEventListener("pageshow", (event) => {
