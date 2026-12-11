@@ -70,15 +70,15 @@ html:has(.wall-preview[open]) { overflow: hidden; }
 .preview-frame {
   position: relative;
   z-index: 1;
-  width: fit-content;
-  max-width: 62%;
+  width: min(36%, 230px, 26dvh);
+  aspect-ratio: 297 / 420;
   margin-bottom: 12%;
   padding: 2px;
   border: 5px solid #413126;
   background: #faf7ed;
   box-shadow: 5px 12px 25px #211a1645, inset 0 0 0 1px #0002;
 }
-.preview-frame img { display: block; width: auto; height: auto; max-width: min(100%, 350px); max-height: min(31dvh, 280px); }
+.preview-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .preview-decor {
   position: absolute;
   inset: 0;
@@ -132,7 +132,6 @@ html:has(.wall-preview[open]) { overflow: hidden; }
 @media (min-width: 790px) {
   .wall-preview__layout { grid-template-columns: minmax(0, 1fr) minmax(220px, 27%); }
   .preview-room { min-height: clamp(340px, 62dvh, 590px); }
-  .preview-frame img { max-height: min(36dvh, 320px); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .preview-room { transition: background-color .24s ease; }
