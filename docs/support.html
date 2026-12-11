@@ -7,17 +7,18 @@
   <title>Поддержка · Оттиск</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css?v=14">
-  <link rel="stylesheet" href="css/features.css">
+  <link rel="stylesheet" href="css/features.css?v=3">
   <script defer src="js/backend-mode.js?v=1"></script>
   <script defer src="js/api.js?v=2"></script>
-  <script defer src="js/support-desk.js?v=3"></script>
+  <script defer src="js/support-desk.js?v=4"></script>
 </head>
 <body>
-  <main class="wrap">
-    <a href="index.html">← В магазин</a>
+  <main class="wrap support-desk">
+    <nav aria-label="Навигация панели"><a href="account.html">← В личный кабинет</a> <a href="index.html">В магазин</a></nav>
     <h1>Панель поддержки</h1>
     <form id="support-login" class="checkout" hidden>
       <label>Ключ оператора<input type="password" name="token" autocomplete="off" required></label>
+      <label class="preview-toggle"><input type="checkbox" name="show-key"> Показать ключ</label>
       <button class="button">Открыть панель</button>
     </form>
     <p id="support-status" role="status"></p>

@@ -253,6 +253,8 @@ for (const [field] of orderContact) {
   field.addEventListener("input", () => editedOrderFields.add(field));
 }
 if (backend) {
+  const operatorAccess = find("#operator-access");
+  if (operatorAccess) operatorAccess.hidden = false;
   runCollection("session").catch(reportCollectionError);
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) runCollection("session").catch(reportCollectionError);

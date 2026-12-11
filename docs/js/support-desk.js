@@ -1,5 +1,6 @@
 const login = document.querySelector("#support-login");
 const keyField = login.elements.namedItem("token");
+const keyVisibility = login.elements.namedItem("show-key");
 const loginButton = login.querySelector("button");
 const chooser = document.querySelector("#support-threads");
 const reply = document.querySelector("#support-reply");
@@ -38,10 +39,12 @@ async function refresh() {
       chooser.replaceChildren(new Option("Выбрать диалог", ""), ...chats.map((chat) => new Option(chat.label, chat.id)));
     }
     if (!chats.some((chat) => chat.id === thread)) thread = "";
+    if (!login.hidden && chats.length === 1) thread = chats[0].id;
     chooser.value = thread;
     chooser.disabled = !chats.length;
     if (!login.hidden) {
       login.reset();
+      keyField.type = "password";
       login.hidden = true;
     }
     status.textContent = chats.length ? "" : "Новых диалогов пока нет.";
@@ -80,6 +83,9 @@ login.addEventListener("submit", async (event) => {
   } finally {
     loginButton.disabled = false;
   }
+});
+keyVisibility.addEventListener("change", () => {
+  keyField.type = keyVisibility.checked ? "text" : "password";
 });
 if (window.ottiskBackend) login.hidden = false;
 else status.textContent = "Панель оператора доступна при запуске магазина через Docker или Go.";
