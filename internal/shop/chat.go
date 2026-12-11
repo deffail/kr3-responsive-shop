@@ -137,7 +137,7 @@ var errMissingChat = errors.New("missing chat")
 func sendMessages(w http.ResponseWriter, messages []model.Message, err error) {
 	switch {
 	case errors.Is(err, errExpiredSession):
-		fail(w, http.StatusUnauthorized, "Сессия истекла. Обновите страницу.")
+		fail(w, http.StatusUnauthorized, expiredSessionMessage)
 	case errors.Is(err, errMissingChat):
 		fail(w, 404, "Диалог больше недоступен. Обновите список.")
 	case err != nil:

@@ -151,7 +151,7 @@ func (s *server) updateCollection(w http.ResponseWriter, r *http.Request) {
 	})
 	switch {
 	case errors.Is(err, errExpiredSession):
-		fail(w, http.StatusUnauthorized, "Сессия истекла. Обновите страницу.")
+		fail(w, http.StatusUnauthorized, expiredSessionMessage)
 	case errors.Is(err, errEmptyCart):
 		fail(w, 409, "Корзина пуста.")
 	case err != nil:

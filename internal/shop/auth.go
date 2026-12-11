@@ -2,6 +2,7 @@ package shop
 
 import (
 	"crypto/pbkdf2"
+	"crypto/rand"
 	"crypto/sha256"
 	"crypto/subtle"
 	"encoding/hex"
@@ -200,4 +201,79 @@ func (s *server) logout(w http.ResponseWriter, r *http.Request) {
 	}
 	s.writeSession(w, r, "")
 	sendJSON(w, 200, result{"ok": true})
+}
+
+const (
+	sessionCookie         = "ottisk_session"
+	sessionDuration       = 30 * 24 * time.Hour
+	expiredSessionMessage = "Сессия истекла. Обновите страницу."
+)
+
+func randomToken() string {
+	var token [32]byte
+	if _, err := rand.Read(token[:]); err != nil {
+		panic(err)
+	}
+	return hex.EncodeToString(token[:])
+}
+
+func tokenHash(token string) string {
+	sum := sha256.Sum256([]byte(token))
+	return hex.EncodeToString(sum[:])
+}
+
+func sessionKey(r *http.Request) string {
+	c, err := r.Cookie(sessionCookie)
+	if err != nil || len(c.Value) != 64 {
+		return ""
+	}
+	return tokenHash(c.Value)
+}
+
+func makeSession(tx *sqlite.Tx, id, token string) error {
+	now := time.Now()
+	if err := tx.DeleteExpiredSessions(now); err != nil {
+		return err
+	}
+	return tx.AddSession(tokenHash(token), model.Session{Owner: id, Expires: now.Add(sessionDuration)})
+}
+
+func (s *server) writeSession(w http.ResponseWriter, r *http.Request, token string) {
+	age := int(sessionDuration / time.Second)
+	if token == "" {
+		age = -1
+	}
+	http.SetCookie(w, &http.Cookie{
+		Name: sessionCookie, Value: token, Path: "/", MaxAge: age,
+		HttpOnly: true, Secure: r.TLS != nil || s.secureCookie, SameSite: http.SameSiteLaxMode,
+	})
+}
+
+var errExpiredSession = errors.New("expired session")
+
+// withOwner validates or creates a session in the same transaction as the action.
+func (s *server) withOwner(w http.ResponseWriter, r *http.Request, refresh bool, action func(*sqlite.Tx, string) error) error {
+	key := sessionKey(r)
+	var newToken string
+	err := s.store.Run(r.Context(), func(tx *sqlite.Tx) error {
+		id, err := tx.Owner(key, time.Now())
+		if err != nil {
+			return err
+		}
+		if id == "" {
+			if key != "" && !refresh {
+				return errExpiredSession
+			}
+			id = "guest:" + randomToken()
+			newToken = randomToken()
+			if err := makeSession(tx, id, newToken); err != nil {
+				return err
+			}
+		}
+		return action(tx, id)
+	})
+	if err == nil && newToken != "" {
+		s.writeSession(w, r, newToken)
+	}
+	return err
 }

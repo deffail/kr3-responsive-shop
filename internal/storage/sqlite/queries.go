@@ -3,9 +3,48 @@ package sqlite
 import (
 	"database/sql"
 	"errors"
+	"time"
 
 	"ottisk/internal/model"
 )
+
+func (t *Tx) Account(email string) (model.Account, error) {
+	var account model.Account
+	err := t.row("SELECT email, salt, password_hash FROM accounts WHERE email = ?", email).
+		Scan(&account.Email, &account.Salt, &account.Hash)
+	if errors.Is(err, sql.ErrNoRows) {
+		return account, nil
+	}
+	return account, err
+}
+
+func (t *Tx) AddAccount(email string, account model.Account) error {
+	return t.exec("INSERT INTO accounts VALUES (?, ?, ?)", email, account.Salt, account.Hash)
+}
+
+func (t *Tx) Owner(key string, now time.Time) (string, error) {
+	if key == "" {
+		return "", nil
+	}
+	var owner string
+	err := t.row("SELECT owner FROM sessions WHERE token_hash = ? AND expires_at > ?", key, now.UnixNano()).Scan(&owner)
+	if errors.Is(err, sql.ErrNoRows) {
+		return "", nil
+	}
+	return owner, err
+}
+
+func (t *Tx) AddSession(key string, session model.Session) error {
+	return t.exec("INSERT INTO sessions VALUES (?, ?, ?)", key, session.Owner, session.Expires.UnixNano())
+}
+
+func (t *Tx) DeleteSession(key string) error {
+	return t.exec("DELETE FROM sessions WHERE token_hash = ?", key)
+}
+
+func (t *Tx) DeleteExpiredSessions(now time.Time) error {
+	return t.exec("DELETE FROM sessions WHERE expires_at <= ?", now.UnixNano())
+}
 
 func (t *Tx) Collection(owner string) (model.Collection, error) {
 	c := model.EmptyCollection()
@@ -104,4 +143,58 @@ func (t *Tx) ReplaceHistory(owner string, history []string) error {
 
 func (t *Tx) DeleteCollection(owner string) error {
 	return t.ReplaceCollection(owner, model.EmptyCollection())
+}
+
+func (t *Tx) Messages(owner string) ([]model.Message, error) {
+	list := []model.Message{}
+	err := t.each("SELECT sender, body, sent_at FROM chat_messages WHERE owner = ? ORDER BY position", func(rows *sql.Rows) error {
+		var m model.Message
+		var sent int64
+		if err := rows.Scan(&m.From, &m.Text, &sent); err != nil {
+			return err
+		}
+		m.Time = time.Unix(0, sent).UTC()
+		list = append(list, m)
+		return nil
+	}, owner)
+	return list, err
+}
+
+func (t *Tx) AllMessages() (map[string][]model.Message, error) {
+	chats := map[string][]model.Message{}
+	err := t.each("SELECT owner, sender, body, sent_at FROM chat_messages ORDER BY owner, position", func(rows *sql.Rows) error {
+		var owner string
+		var m model.Message
+		var sent int64
+		if err := rows.Scan(&owner, &m.From, &m.Text, &sent); err != nil {
+			return err
+		}
+		m.Time = time.Unix(0, sent).UTC()
+		chats[owner] = append(chats[owner], m)
+		return nil
+	})
+	return chats, err
+}
+
+func (t *Tx) ReplaceMessages(owner string, list []model.Message) error {
+	if err := t.exec("DELETE FROM chat_messages WHERE owner = ?", owner); err != nil {
+		return err
+	}
+	for i, m := range list {
+		if err := t.exec("INSERT INTO chat_messages VALUES (?, ?, ?, ?, ?)", owner, i, m.From, m.Text, m.Time.UnixNano()); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (t *Tx) AppendMessage(owner string, m model.Message, limit int) error {
+	var position int
+	if err := t.row("SELECT coalesce(max(position), -1) + 1 FROM chat_messages WHERE owner = ?", owner).Scan(&position); err != nil {
+		return err
+	}
+	if err := t.exec("INSERT INTO chat_messages VALUES (?, ?, ?, ?, ?)", owner, position, m.From, m.Text, m.Time.UnixNano()); err != nil {
+		return err
+	}
+	return t.exec("DELETE FROM chat_messages WHERE owner = ? AND position <= ?", owner, position-limit)
 }
