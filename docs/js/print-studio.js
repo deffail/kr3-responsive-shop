@@ -58,7 +58,9 @@
       <div class="preview-room" data-decor="true">
         <div class="preview-frame"></div>
         <div class="preview-decor" aria-hidden="true">
-          <div class="preview-vase"></div><div class="preview-books"></div>
+          <div class="preview-floor"></div>
+          <div class="preview-sideboard"><div class="preview-vase"></div><div class="preview-books"></div></div>
+          <div class="preview-plant"><i></i><i></i><i></i></div>
         </div>
       </div>
       <div class="preview-controls">
@@ -81,6 +83,10 @@
   const clone = image.cloneNode();
   clone.src = image.currentSrc || image.src;
   clone.removeAttribute("fetchpriority");
+  clone.removeAttribute("width");
+  clone.removeAttribute("height");
+  clone.removeAttribute("srcset");
+  clone.removeAttribute("sizes");
   dialog.querySelector(".preview-frame").append(clone);
   dialog.addEventListener("change", (event) => {
     if (event.target.name === "wall") room.style.setProperty("--wall", event.target.dataset.color);
