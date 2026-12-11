@@ -118,6 +118,13 @@ chooser.addEventListener("change", () => {
   reply.reset();
   render();
 });
+reply.elements.message.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey || event.isComposing || event.repeat) return;
+  event.preventDefault();
+  if (reply.elements.message.value.trim() && !reply.querySelector("button").disabled) {
+    reply.requestSubmit();
+  }
+});
 reply.addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = reply.querySelector("button");
