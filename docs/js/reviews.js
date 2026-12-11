@@ -9,12 +9,18 @@ if (carousel) {
   function show(index) {
     current = (index + slides.length) % slides.length;
     carousel.dataset.slide = String(current);
-    slides.forEach((slide, i) => { slide.hidden = i !== current; });
-    count.textContent = (current + 1) + " / " + slides.length;
+    slides.forEach((slide, i) => {
+      slide.hidden = i !== current;
+    });
+    count.textContent = current + 1 + " / " + slides.length;
   }
-  function stop() { clearInterval(timer); timer = undefined; }
+  function stop() {
+    clearInterval(timer);
+    timer = undefined;
+  }
   function start() {
-    if (!reducedMotion.matches && !timer) timer = setInterval(() => show(current + 1), 5000);
+    if (!reducedMotion.matches && !timer)
+      timer = setInterval(() => show(current + 1), 5000);
   }
   controls.hidden = false;
   show(0);
@@ -30,9 +36,17 @@ if (carousel) {
     paused = !paused;
     pause.textContent = paused ? "Включить" : "Пауза";
     pause.setAttribute("aria-pressed", String(paused));
-    if (paused) stop(); else start();
+    if (paused) stop();
+    else start();
   });
-  reducedMotion.addEventListener("change", () => { stop(); if (!paused) start(); });
-  carousel.querySelector(".review-prev").addEventListener("click", () => show(current - 1));
-  carousel.querySelector(".review-next").addEventListener("click", () => show(current + 1));
+  reducedMotion.addEventListener("change", () => {
+    stop();
+    if (!paused) start();
+  });
+  carousel
+    .querySelector(".review-prev")
+    .addEventListener("click", () => show(current - 1));
+  carousel
+    .querySelector(".review-next")
+    .addEventListener("click", () => show(current + 1));
 }
