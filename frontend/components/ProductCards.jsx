@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import { useShop } from "../shop/store";
-import { prints, money } from "../shop/prints";
+import { prints, money, MAX_QUANTITY } from "../shop/prints";
 import { QuickOrder } from "./QuickOrder";
 
 export function Art({ product, detail = false }) {
@@ -83,12 +83,8 @@ export function ProductGrid({ featured = false, items = prints }) {
           product={chosen}
           close={() => setChosen(null)}
           success={() => {
-            setMessage(
-              "Учебная заявка на «" + chosen.name + "» сохранена в истории.",
-            );
-            requestAnimationFrame(() =>
-              status.current?.scrollIntoView({ block: "nearest" }),
-            );
+            setMessage("Учебная заявка на «" + chosen.name + "» сохранена в истории.");
+            requestAnimationFrame(() => status.current?.scrollIntoView({ block: "nearest" }));
           }}
         />
       )}
@@ -99,8 +95,8 @@ export function ProductGrid({ featured = false, items = prints }) {
 export function Actions({ product, children }) {
   const { cart, favorites, update } = useShop();
   const { id, name } = product;
-  const qty = cart[id] || 0,
-    fav = favorites.includes(id);
+  const qty = cart[id] || 0;
+  const fav = favorites.includes(id);
   const addLabel = qty ? "В корзине · " + qty : "В корзину";
   const favLabel = fav ? "В избранном ✓" : "В избранное";
   return (
@@ -109,7 +105,7 @@ export function Actions({ product, children }) {
         className="quick"
         type="button"
         data-add={id}
-        disabled={qty >= 20}
+        disabled={qty >= MAX_QUANTITY}
         aria-label={addLabel + ": " + name}
         onClick={() => update({ action: "cart", product: id, delta: 1 })}
       >

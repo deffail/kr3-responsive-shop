@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
-import { prints, money } from "../shop/prints";
-import { useShop } from "../shop/store";
+import { prints, money, MAX_QUANTITY } from "../shop/prints";
+import { useShop, useShopForm } from "../shop/store";
 import { PrintLink } from "../components/ProductCards";
 import { PaperGuide } from "../components/PaperGuide";
 
@@ -45,63 +45,41 @@ function Delivery() {
 }
 
 export function Order() {
-  const { update, ready } = useShop();
+  const { ready } = useShop();
   const [number, setNumber] = useState(1);
   const [quantity, setQuantity] = useState("1");
-  const [status, setStatus] = useState("");
-  const [busy, setBusy] = useState(false);
+  const { busy, status, setStatus, submit } = useShopForm();
   useEffect(() => {
     const n = Number(new URLSearchParams(location.search).get("print"));
     if (prints[n - 1]) setNumber(n);
   }, []);
-  const p = prints[number - 1],
-    qty = Number(quantity);
-  async function submit(e) {
+  const product = prints[number - 1];
+  const qty = Number(quantity);
+  const valid = Number.isInteger(qty) && qty >= 1 && qty <= MAX_QUANTITY;
+
+  function placeOrder(e) {
     e.preventDefault();
-    if (busy) return;
-    setBusy(true);
-    try {
-      await update({
-        action: "record",
-        text:
-          p.name +
-          " · " +
-          p.format +
-          " · " +
-          money(p.price) +
-          " × " +
-          qty +
-          " · " +
-          e.currentTarget.elements.delivery.value,
-      });
-      setStatus("Заявка сохранена в истории. " + p.name + " × " + qty + ".");
-    } catch (err) {
-      setStatus(err.message);
-    } finally {
-      setBusy(false);
-    }
+    const delivery = e.currentTarget.elements.delivery.value;
+    const text = `${product.name} · ${product.format} · ${money(product.price)} × ${qty} · ${delivery}`;
+    submit(
+      "collection",
+      { action: "record", text },
+      `Заявка сохранена в истории. ${product.name} × ${qty}.`,
+    );
   }
+
   return (
     <>
       <small>ЗАКАЗ ПОСТЕРА</small>
       <h1>Ваша заявка</h1>
       <p>
-        Выберите лист и заполните учебную форму. В истории сохраняются постер,
-        количество и способ получения.
+        Выберите лист и заполните учебную форму. В истории сохраняются постер, количество и способ
+        получения.
       </p>
-      <form
-        className="checkout"
-        id="checkout"
-        onSubmit={submit}
-        onChange={() => setStatus("")}
-      >
+      <form className="checkout" id="checkout" onSubmit={placeOrder} onChange={() => setStatus("")}>
         <label>
           Постер
-          <select
-            name="print"
-            value={number}
-            onChange={(e) => setNumber(Number(e.target.value))}
-          >
+          <select name="print" value={number} onChange={(e) => setNumber(Number(e.target.value))}>
             {prints.map((p, i) => (
               <option key={p.id} value={i + 1}>
                 {p.name} · {p.format} · {money(p.price)}
@@ -116,7 +94,7 @@ export function Order() {
             name="qty"
             value={quantity}
             min="1"
-            max="20"
+            max={MAX_QUANTITY}
             required
             onChange={(e) => setQuantity(e.target.value)}
           />
@@ -126,11 +104,7 @@ export function Order() {
           Комментарий к заказу
           <textarea name="comment" rows="3" />
         </label>
-        <strong id="total">
-          {Number.isInteger(qty) && qty >= 1 && qty <= 20
-            ? "Итого " + money(qty * p.price)
-            : ""}
-        </strong>
+        <strong id="total">{valid && "Итого " + money(qty * product.price)}</strong>
         <button disabled={busy || !ready} className="button">
           Оформить заявку
         </button>
@@ -141,8 +115,8 @@ export function Order() {
       <PaperGuide>
         <h2>Подберите пару к постеру</h2>
         <p>
-          Для композиции из двух листов выберите работы одинакового формата. В
-          корзине можно оформить несколько сюжетов одной заявкой.
+          Для композиции из двух листов выберите работы одинакового формата. В корзине можно
+          оформить несколько сюжетов одной заявкой.
         </p>
         <a href="catalog.html">Посмотреть всю серию →</a>
       </PaperGuide>
@@ -152,36 +126,32 @@ export function Order() {
 
 export function Cart() {
   const { cart, total, ready, update } = useShop();
-  const [status, setStatus] = useState("");
-  const [busy, setBusy] = useState(false);
+  const { busy, status, setStatus, submit } = useShopForm();
   const heading = useRef(null);
   const items = Object.entries(cart);
-  const sum =
-    total ?? items.reduce((sum, [id, q]) => sum + prints[id].price * q, 0);
-  async function submit(e) {
+  const sum = total ?? items.reduce((sum, [id, q]) => sum + prints[id].price * q, 0);
+  const summary = items.length ? "Итого " + money(sum) : "Корзина пуста.";
+
+  async function checkout(e) {
     e.preventDefault();
-    if (busy) return;
-    setBusy(true);
+    const delivery = e.currentTarget.elements.delivery.value;
+    const saved = await submit(
+      "collection",
+      { action: "checkout", text: delivery },
+      "Учебная заявка сохранена в личном кабинете.",
+    );
+    if (saved) heading.current.focus();
+  }
+
+  async function change(product, delta) {
     try {
-      await update({
-        action: "checkout",
-        text: e.currentTarget.elements.delivery.value,
-      });
-      setStatus("Учебная заявка сохранена в личном кабинете.");
-      heading.current.focus();
-    } catch (err) {
-      setStatus(err.message);
-    } finally {
-      setBusy(false);
+      const next = await update({ action: "cart", product, delta });
+      if (!next.cart[product]) heading.current.focus();
+    } catch (error) {
+      setStatus(error.message);
     }
   }
-  function change(product, delta) {
-    update({ action: "cart", product, delta })
-      .then((next) => {
-        if (!next.cart[product]) heading.current.focus();
-      })
-      .catch(() => {});
-  }
+
   return (
     <>
       <small>МОЙ ЗАКАЗ</small>
@@ -194,55 +164,22 @@ export function Cart() {
           <a href="catalog.html">Продолжить выбор →</a>
         </div>
         <div id="basket">
-          {items.map(([id, q]) => {
-            const p = prints[id];
-            return (
-              <div key={id} className="basket-row" data-product={id}>
-                <a className="basket-product" href={p.slug + ".html"}>
-                  {p.name}
-                </a>
-                <div
-                  className="basket-stepper"
-                  role="group"
-                  aria-label={"Количество: " + p.name}
-                >
-                  <button
-                    className="quick"
-                    disabled={busy}
-                    aria-label={
-                      (q === 1
-                        ? "Удалить из корзины: "
-                        : "Уменьшить количество: ") + p.name
-                    }
-                    onClick={() => change(id, -1)}
-                  >
-                    −
-                  </button>
-                  <span className="basket-quantity">{q}</span>
-                  <button
-                    className="quick"
-                    disabled={busy || q >= 20}
-                    aria-label={"Увеличить количество: " + p.name}
-                    onClick={() => change(id, 1)}
-                  >
-                    +
-                  </button>
-                </div>
-                <strong className="basket-price">{money(q * p.price)}</strong>
-              </div>
-            );
-          })}
+          {items.map(([id, quantity]) => (
+            <CartRow
+              key={id}
+              product={prints[id]}
+              quantity={quantity}
+              busy={busy}
+              change={change}
+            />
+          ))}
         </div>
         <p id="basket-total" role="status">
-          {!ready
-            ? "Загрузка…"
-            : items.length
-              ? "Итого " + money(sum)
-              : "Корзина пуста."}
+          {ready ? summary : "Загрузка…"}
         </p>
       </div>
       {items.length > 0 && (
-        <form id="basket-form" className="checkout" onSubmit={submit}>
+        <form id="basket-form" className="checkout" onSubmit={checkout}>
           <Delivery />
           <button className="button" disabled={busy}>
             Оформить учебную заявку
@@ -265,11 +202,44 @@ export function Cart() {
       <PaperGuide>
         <h2>Перед оформлением</h2>
         <p>
-          Проверьте количество экземпляров каждого листа. Если экземпляр один,
-          нажатие «−» удалит постер из корзины.
+          Проверьте количество экземпляров каждого листа. Если экземпляр один, нажатие «−» удалит
+          постер из корзины.
         </p>
         <a href="order.html">Оформить один лист отдельно →</a>
       </PaperGuide>
     </>
+  );
+}
+
+function CartRow({ product, quantity, busy, change }) {
+  const { id } = product;
+  return (
+    <div className="basket-row" data-product={id}>
+      <a className="basket-product" href={product.slug + ".html"}>
+        {product.name}
+      </a>
+      <div className="basket-stepper" role="group" aria-label={"Количество: " + product.name}>
+        <button
+          className="quick"
+          disabled={busy}
+          aria-label={
+            (quantity === 1 ? "Удалить из корзины: " : "Уменьшить количество: ") + product.name
+          }
+          onClick={() => change(id, -1)}
+        >
+          −
+        </button>
+        <span className="basket-quantity">{quantity}</span>
+        <button
+          className="quick"
+          disabled={busy || quantity >= MAX_QUANTITY}
+          aria-label={"Увеличить количество: " + product.name}
+          onClick={() => change(id, 1)}
+        >
+          +
+        </button>
+      </div>
+      <strong className="basket-price">{money(quantity * product.price)}</strong>
+    </div>
   );
 }

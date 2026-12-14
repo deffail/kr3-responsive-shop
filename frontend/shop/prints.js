@@ -1,6 +1,10 @@
+export const MAX_QUANTITY = 20;
+
 export const prints = [
   {
     id: "0",
+    pairId: "8",
+    pairReason: "Синие волны и тёплый круг солнца",
     slug: "product",
     seo: "Постер «Прилив»: синие волны и киноварное солнце, формат A3, ризография на плотной бумаге.",
     name: "Прилив",
@@ -14,6 +18,8 @@ export const prints = [
   },
   {
     id: "1",
+    pairId: "4",
+    pairReason: "Терракота и тёплые песочные тона",
     slug: "product-2",
     seo: "Постер «Арка»: терракотовые арки на персиковом фоне, формат A4, ризография на плотной бумаге.",
     name: "Арка",
@@ -27,6 +33,8 @@ export const prints = [
   },
   {
     id: "2",
+    pairId: "6",
+    pairReason: "Синий рисунок и тёплый фон",
     slug: "product-3",
     seo: "Постер «Орбита»: кобальтовые кольца на охристом фоне, формат A3, ризография на плотной бумаге.",
     name: "Орбита",
@@ -40,6 +48,8 @@ export const prints = [
   },
   {
     id: "3",
+    pairId: "7",
+    pairReason: "Оттенки зелени и светлая бумага",
     slug: "product-4",
     seo: "Постер «Каскад»: зелёные кольца на фисташковом фоне, формат A4, ризография на плотной бумаге.",
     name: "Каскад",
@@ -53,6 +63,8 @@ export const prints = [
   },
   {
     id: "4",
+    pairId: "1",
+    pairReason: "Терракотовые линии и тёплый фон",
     slug: "product-5",
     seo: "Постер «Дюна»: песчаные гребни и оранжевое солнце, формат A3, ризография на плотной бумаге.",
     name: "Дюна",
@@ -66,6 +78,8 @@ export const prints = [
   },
   {
     id: "5",
+    pairId: "1",
+    pairReason: "Одна форма арки в двух цветах",
     slug: "product-6",
     seo: "Постер «Эхо»: фиолетовые арки на пыльно-розовом фоне, формат A4, ризография на плотной бумаге.",
     name: "Эхо",
@@ -79,6 +93,8 @@ export const prints = [
   },
   {
     id: "6",
+    pairId: "2",
+    pairReason: "Синий рисунок и тёплая охра",
     slug: "product-7",
     seo: "Постер «Зенит»: терракотовое солнце и синие ступени, формат A3, серия «Форма и ритм».",
     name: "Зенит",
@@ -92,6 +108,8 @@ export const prints = [
   },
   {
     id: "7",
+    pairId: "3",
+    pairReason: "Зелёный рисунок на светлом фоне",
     slug: "product-8",
     seo: "Постер «Сад»: зелёные листья и коралловые круги, формат A4, серия «Форма и ритм».",
     name: "Сад",
@@ -105,6 +123,8 @@ export const prints = [
   },
   {
     id: "8",
+    pairId: "0",
+    pairReason: "Синие волны и тёплое солнце",
     slug: "product-9",
     seo: "Постер «Горизонт»: синие волны и золотистый круг, формат A3, серия «Форма и ритм».",
     name: "Горизонт",
@@ -117,5 +137,5 @@ export const prints = [
     alt: "Постер «Горизонт» на кремовом листе. Четыре ряда синих волн расположены под золотистым кругом солнца, ниже написано название.",
   },
 ];
-export const money = (n) =>
-  new Intl.NumberFormat("ru-RU", { useGrouping: "always" }).format(n) + " ₽";
+const priceFormat = new Intl.NumberFormat("ru-RU", { useGrouping: "always" });
+export const money = (price) => priceFormat.format(price) + " ₽";

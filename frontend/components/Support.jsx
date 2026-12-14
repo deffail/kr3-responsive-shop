@@ -3,17 +3,16 @@ import { useShop } from "../shop/store";
 import { request } from "../shop/api";
 import { ThemeToggle } from "./ThemeToggle";
 
-function useMessages(path, enabled, token) {
-  const [data, setData] = useState(null);
+function useMessages(path, enabled, token, initial = null) {
+  const [data, setData] = useState(initial);
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
-  const [revision, setRevision] = useState(0);
+
+  // Пока отправляем сообщение, не подменяем переписку старым ответом сервера.
   useEffect(() => {
-    if (!enabled || sending) {
-      return;
-    }
-    let stopped = false,
-      timer;
+    if (!enabled || sending) return;
+    let stopped = false;
+    let timer;
     async function load() {
       try {
         const result = await request(path, undefined, token);
@@ -26,12 +25,14 @@ function useMessages(path, enabled, token) {
       }
       if (!stopped) timer = setTimeout(load, 2000);
     }
-    load();
+    if (initial) timer = setTimeout(load, 2000);
+    else load();
     return () => {
       stopped = true;
       clearTimeout(timer);
     };
-  }, [enabled, path, token, sending, revision]);
+  }, [enabled, path, token, sending, initial]);
+
   async function send(e, id) {
     e.preventDefault();
     const field = e.currentTarget.elements.message;
@@ -40,13 +41,14 @@ function useMessages(path, enabled, token) {
     setSending(true);
     try {
       const reply = await request(path, { id, text }, token);
-      if (!id) setData(reply);
-      else
-        setData((list) =>
-          list.map((chat) =>
-            chat.id === id ? { ...chat, messages: reply.messages } : chat,
-          ),
+      if (id) {
+        // Оператор видит несколько чатов, обновляем только выбранный.
+        setData(
+          data.map((chat) => (chat.id === id ? { ...chat, messages: reply.messages } : chat)),
         );
+      } else {
+        setData(reply);
+      }
       if (field.value.trim() === text) field.value = "";
       field.focus();
       setError("");
@@ -54,7 +56,6 @@ function useMessages(path, enabled, token) {
       setError(e.message);
     } finally {
       setSending(false);
-      setRevision((n) => n + 1);
     }
   }
   return { data, error, send, sending };
@@ -83,16 +84,11 @@ function Messages({ messages = [], desk = false }) {
       aria-label="Сообщения"
       onScroll={(e) => {
         const box = e.currentTarget;
-        follow.current =
-          box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+        follow.current = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
       }}
     >
       {messages.map(({ from, text, time }, i) => (
-        <p
-          key={time + "-" + i}
-          data-from={from}
-          className={desk ? undefined : "chat-" + from}
-        >
+        <p key={time + "-" + i} data-from={from} className={desk ? undefined : "chat-" + from}>
           {desk ? (
             <span className="support-message__meta">
               {from === "support" ? "Оператор" : "Посетитель"} ·{" "}
@@ -145,12 +141,18 @@ export function Chat() {
         </svg>
         <span>Поддержка</span>
       </button>
-      {open && (
-        <Panel key={email} backend={backend} ready={ready} close={close} />
-      )}
+      {open && <Panel key={email} backend={backend} ready={ready} close={close} />}
     </div>
   );
 }
+function chatStatus(backend, data) {
+  if (!backend) return "Чат работает в версии магазина с сервером Go.";
+  if (!data) return "Загрузка…";
+  if (!data.available) return "Оператор сейчас недоступен.";
+  if (!data.messages?.length) return "Напишите вопрос, оператор ответит здесь.";
+  return "";
+}
+
 function Panel({ backend, ready, close }) {
   const { data, error, send, sending } = useMessages("chat", backend && ready);
   return (
@@ -164,28 +166,13 @@ function Panel({ backend, ready, close }) {
     >
       <div className="support-heading">
         <h2>Чат с поддержкой</h2>
-        <button
-          className="quick"
-          type="button"
-          autoFocus
-          aria-label="Свернуть чат"
-          onClick={close}
-        >
+        <button className="quick" type="button" autoFocus aria-label="Свернуть чат" onClick={close}>
           ×
         </button>
       </div>
       <Messages messages={data?.messages || []} />
       <p className="support-status" role="status">
-        {error ||
-          (!backend
-            ? "Чат работает в версии магазина с сервером Go."
-            : !data
-              ? "Загрузка…"
-              : !data.available
-                ? "Оператор сейчас недоступен."
-                : !data.messages?.length
-                  ? "Напишите вопрос, оператор ответит здесь."
-                  : "")}
+        {error || chatStatus(backend, data)}
       </p>
       {data?.available && (
         <form onSubmit={(e) => send(e)}>
@@ -223,11 +210,8 @@ function onEnter(e) {
 }
 
 function Workspace({ token, initial, logout }) {
-  const [thread, setThread] = useState(
-    initial.length === 1 ? initial[0].id : "",
-  );
-  const { data, error, send, sending } = useMessages("support", true, token);
-  const chats = data ?? initial;
+  const [thread, setThread] = useState(initial.length === 1 ? initial[0].id : "");
+  const { data: chats, error, send, sending } = useMessages("support", true, token, initial);
   const active = chats.find((c) => c.id === thread);
   return (
     <>
@@ -254,10 +238,7 @@ function Workspace({ token, initial, logout }) {
             Выйти из панели
           </button>
         </aside>
-        <section
-          className="support-desk__chat"
-          aria-labelledby="support-conversation"
-        >
+        <section className="support-desk__chat" aria-labelledby="support-conversation">
           <h2 id="support-conversation">{active?.label || "Переписка"}</h2>
           {active ? (
             <React.Fragment key={active.id}>
@@ -331,8 +312,7 @@ export function Desk() {
     <main className="wrap support-desk">
       <header className="support-desk__header">
         <nav aria-label="Навигация панели">
-          <a href="account.html">← В личный кабинет</a>{" "}
-          <a href="index.html">В магазин</a>
+          <a href="account.html">← В личный кабинет</a> <a href="index.html">В магазин</a>
         </nav>
         <ThemeToggle />
       </header>
@@ -345,12 +325,7 @@ export function Desk() {
             <form id="support-login" className="checkout" onSubmit={login}>
               <label>
                 Ключ оператора
-                <input
-                  type={show ? "text" : "password"}
-                  name="token"
-                  autoComplete="off"
-                  required
-                />
+                <input type={show ? "text" : "password"} name="token" autoComplete="off" required />
               </label>
               <label className="preview-toggle">
                 <input

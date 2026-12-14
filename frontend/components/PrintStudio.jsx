@@ -1,27 +1,16 @@
 import React, { useState } from "react";
 import { prints } from "../shop/prints";
 
-const pairs = [
-  [9, "Синие волны и тёплый круг солнца"],
-  [5, "Терракота и тёплые песочные тона"],
-  [7, "Синий рисунок и тёплый фон"],
-  [8, "Оттенки зелени и светлая бумага"],
-  [2, "Терракотовые линии и тёплый фон"],
-  [2, "Одна форма арки в двух цветах"],
-  [3, "Синий рисунок и тёплая охра"],
-  [4, "Зелёный рисунок на светлом фоне"],
-  [1, "Синие волны и тёплое солнце"],
-];
 const walls = [
-  ["cream", "Молочный", "#eee7db"],
-  ["sand", "Песочный", "#dac0a0"],
-  ["clay", "Терракота", "#b5735c"],
-  ["rose", "Пыльная роза", "#d0a6a7"],
-  ["sage", "Шалфей", "#8c9b81"],
-  ["olive", "Оливковый", "#69724d"],
-  ["blue", "Серо-синий", "#71869a"],
-  ["lilac", "Лавандовый", "#a69bb7"],
-  ["charcoal", "Графит", "#45494d"],
+  { id: "cream", label: "Молочный", color: "#eee7db" },
+  { id: "sand", label: "Песочный", color: "#dac0a0" },
+  { id: "clay", label: "Терракота", color: "#b5735c" },
+  { id: "rose", label: "Пыльная роза", color: "#d0a6a7" },
+  { id: "sage", label: "Шалфей", color: "#8c9b81" },
+  { id: "olive", label: "Оливковый", color: "#69724d" },
+  { id: "blue", label: "Серо-синий", color: "#71869a" },
+  { id: "lilac", label: "Лавандовый", color: "#a69bb7" },
+  { id: "charcoal", label: "Графит", color: "#45494d" },
 ];
 
 // Убираем фон фотографии и выравниваем лист по краям рамы.
@@ -50,33 +39,24 @@ function Frame({ print }) {
 }
 
 export function PrintStudio({ product, dialog }) {
-  const [wall, setWall] = useState(walls[1][2]);
+  const [wall, setWall] = useState(walls[1].color);
   const [decor, setDecor] = useState(true);
   const [paired, setPaired] = useState(false);
-  const [number, reason] = pairs[product.id];
-  const match = prints[number - 1];
+  const match = prints[product.pairId];
   const open = () => dialog.current.showModal();
   return (
     <>
       <section className="print-studio">
         <div>
           <h2>Постер в интерьере</h2>
-          <p>
-            Сравните девять оттенков стены и посмотрите, как постер сочетается с
-            декором.
-          </p>
-          <button
-            type="button"
-            className="button"
-            aria-haspopup="dialog"
-            onClick={open}
-          >
+          <p>Сравните девять оттенков стены и посмотрите, как постер сочетается с декором.</p>
+          <button type="button" className="button" aria-haspopup="dialog" onClick={open}>
             Примерить на стене
           </button>
         </div>
         <div>
           <h2>Пара по цвету</h2>
-          <p>{reason}.</p>
+          <p>{product.pairReason}.</p>
           <button
             className="quick"
             type="button"
@@ -93,11 +73,7 @@ export function PrintStudio({ product, dialog }) {
           </a>
         </div>
       </section>
-      <dialog
-        ref={dialog}
-        className="wall-preview"
-        aria-labelledby="wall-preview-title"
-      >
+      <dialog ref={dialog} className="wall-preview" aria-labelledby="wall-preview-title">
         <div className="wall-preview__head">
           <h2 id="wall-preview-title">
             «{product.name}»{paired && " и «" + match.name + "»"}
@@ -109,11 +85,7 @@ export function PrintStudio({ product, dialog }) {
           </form>
         </div>
         <div className="wall-preview__layout">
-          <div
-            className="preview-room"
-            data-decor={String(decor)}
-            style={{ "--wall": wall }}
-          >
+          <div className="preview-room" data-decor={String(decor)} style={{ "--wall": wall }}>
             <div className="preview-gallery">
               <Frame print={product} />
               {paired && <Frame print={match} />}
@@ -135,7 +107,7 @@ export function PrintStudio({ product, dialog }) {
             <fieldset>
               <legend>Цвет стены</legend>
               <div className="preview-swatches">
-                {walls.map(([id, label, color]) => (
+                {walls.map(({ id, label, color }) => (
                   <label className="preview-swatch" key={id}>
                     <input
                       className="visually-hidden"
@@ -146,10 +118,7 @@ export function PrintStudio({ product, dialog }) {
                       onChange={() => setWall(color)}
                     />
                     <span className="preview-swatch__chip">
-                      <span
-                        className="preview-swatch__dot"
-                        style={{ "--swatch": color }}
-                      ></span>
+                      <span className="preview-swatch__dot" style={{ "--swatch": color }}></span>
                       {label}
                     </span>
                   </label>

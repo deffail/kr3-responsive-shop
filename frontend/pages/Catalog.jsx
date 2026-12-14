@@ -10,8 +10,8 @@ export function Catalog() {
     panel.current.open = matchMedia("(min-width: 768px)").matches;
   }, []);
   const items = prints.filter((p) => format === "all" || p.format === format);
-  if (sort !== "original")
-    items.sort((a, b) => (a.price - b.price) * (sort === "low" ? 1 : -1));
+  if (sort === "low") items.sort((a, b) => a.price - b.price);
+  if (sort === "high") items.sort((a, b) => b.price - a.price);
   return (
     <>
       <small>СЕРИЯ 01</small>
@@ -42,11 +42,7 @@ export function Catalog() {
             </fieldset>
             <div className="catalog-tools">
               <label htmlFor="sort">Сортировка</label>
-              <select
-                id="sort"
-                value={sort}
-                onChange={(e) => setSort(e.target.value)}
-              >
+              <select id="sort" value={sort} onChange={(e) => setSort(e.target.value)}>
                 <option value="original">По серии</option>
                 <option value="low">Сначала дешевле</option>
                 <option value="high">Сначала дороже</option>

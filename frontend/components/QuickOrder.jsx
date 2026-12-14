@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useShop } from "../shop/store";
+import { useShop, useShopForm } from "../shop/store";
 
 function validate(field) {
   if (field.validity.valueMissing)
@@ -8,24 +8,20 @@ function validate(field) {
       : "Заполните это обязательное поле.";
   if (field.name === "name" && field.value.trim().length < 2)
     return "Введите имя длиной от двух символов.";
-  if (field.validity.typeMismatch)
-    return "Введите почту в формате name@example.com.";
-  if (field.name === "phone" && !/^\+?[\d ()-]+$/.test(field.value))
-    return "Используйте цифры, пробелы, скобки и дефис.";
-  if (
-    field.name === "phone" &&
-    !/^\d{10,15}$/.test(field.value.replace(/\D/g, ""))
-  )
-    return "Введите от 10 до 15 цифр.";
+  if (field.validity.typeMismatch) return "Введите почту в формате name@example.com.";
+  if (field.name === "phone") {
+    if (!/^\+?[\d ()-]+$/.test(field.value)) return "Используйте цифры, пробелы, скобки и дефис.";
+    const digits = field.value.replace(/\D/g, "");
+    if (digits.length < 10 || digits.length > 15) return "Введите от 10 до 15 цифр.";
+  }
   if (!field.validity.valid) return "Проверьте значение этого поля.";
   return "";
 }
 
 export function QuickOrder({ product, close, success }) {
-  const { nickname, email, update } = useShop();
+  const { nickname, email } = useShop();
   const [errors, setErrors] = useState({});
-  const [busy, setBusy] = useState(false);
-  const [problem, setProblem] = useState("");
+  const { busy, status, submit } = useShopForm();
   const modal = useRef(null);
   useEffect(() => {
     const dialog = modal.current;
@@ -36,47 +32,37 @@ export function QuickOrder({ product, close, success }) {
   }, []);
   const count = Object.values(errors).filter(Boolean).length;
   function recheck({ target }) {
-    if (errors[target.name])
-      setErrors({ ...errors, [target.name]: validate(target) });
+    if (errors[target.name]) setErrors({ ...errors, [target.name]: validate(target) });
   }
-  async function submit(e) {
+  async function placeOrder(e) {
     e.preventDefault();
     if (busy) return;
-    const fields = Array.from(e.currentTarget.elements).filter(
-      (f) => f.willValidate,
-    );
-    const next = Object.fromEntries(fields.map((f) => [f.name, validate(f)]));
-    setErrors(next);
-    const invalid = fields.find((f) => next[f.name]);
-    if (invalid) {
-      invalid.focus();
+    const problems = {};
+    for (const field of e.currentTarget.elements) {
+      if (!field.name) continue;
+      const message = validate(field);
+      if (message) problems[field.name] = message;
+    }
+    setErrors(problems);
+    const firstError = Object.keys(problems)[0];
+    if (firstError) {
+      e.currentTarget.elements.namedItem(firstError).focus();
       return;
     }
-    setBusy(true);
-    try {
-      await update({
-        action: "record",
-        text: product.name + " · быстрый заказ",
-      });
+    const text = product.name + " · быстрый заказ";
+    if (await submit("collection", { action: "record", text })) {
       modal.current?.close();
       success();
-    } catch (err) {
-      setProblem(err.message);
-    } finally {
-      setBusy(false);
     }
   }
-  function props(name) {
+  function fieldProps(name) {
     return {
       id: "order-" + name,
       name,
       required: true,
       "aria-invalid": errors[name] ? true : undefined,
       "aria-describedby":
-        (name === "phone" ? "order-phone-hint " : "") +
-        "order-" +
-        name +
-        "-error",
+        (name === "phone" ? "order-phone-hint " : "") + "order-" + name + "-error",
     };
   }
   const error = (name) => (
@@ -98,12 +84,7 @@ export function QuickOrder({ product, close, success }) {
       onClick={(e) => {
         if (e.target !== modal.current || busy) return;
         const r = e.target.getBoundingClientRect();
-        if (
-          e.clientX < r.left ||
-          e.clientX > r.right ||
-          e.clientY < r.top ||
-          e.clientY > r.bottom
-        )
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
           e.target.close();
       }}
     >
@@ -126,17 +107,17 @@ export function QuickOrder({ product, close, success }) {
         </button>
       </header>
       <p className="order-dialog__note" id="order-dialog-note">
-        В истории сохранится название постера. Контактные данные остаются в
-        форме. Обязательные поля отмечены звёздочкой (*).
+        В истории сохранится название постера. Контактные данные остаются в форме. Обязательные поля
+        отмечены звёздочкой (*).
       </p>
       <p className="order-form__summary" id="order-errors" role="alert">
-        {count ? "Проверьте поля с ошибками (" + count + ")." : problem}
+        {count ? "Проверьте поля с ошибками (" + count + ")." : status}
       </p>
       <form
         className="order-form"
         id="order-form"
         noValidate
-        onSubmit={submit}
+        onSubmit={placeOrder}
         onChange={recheck}
       >
         {[
@@ -150,31 +131,24 @@ export function QuickOrder({ product, close, success }) {
             </label>
             <input
               className="order-form__input"
-              {...props(name)}
+              {...fieldProps(name)}
               type={type}
               autoComplete={auto}
               placeholder={placeholder}
               defaultValue={value}
             />
             {error(name)}
-            {name === "phone" && (
-              <small id="order-phone-hint">Например, +7 900 000-00-00</small>
-            )}
+            {name === "phone" && <small id="order-phone-hint">Например, +7 900 000-00-00</small>}
           </div>
         ))}
         <label className="order-form__field">
           Дата связи
-          <input
-            className="order-form__input"
-            id="order-date"
-            name="date"
-            type="date"
-          />
+          <input className="order-form__input" id="order-date" name="date" type="date" />
           {error("date")}
         </label>
         <label className="order-form__field">
           Тема заявки *
-          <select className="order-form__select" {...props("topic")}>
+          <select className="order-form__select" {...fieldProps("topic")}>
             <option value="">Выберите тему</option>
             <option value="product">Заказ товара</option>
             <option value="consultation">Консультация</option>
@@ -194,8 +168,7 @@ export function QuickOrder({ product, close, success }) {
         </label>
         <div className="order-form__field order-form__field--checkbox">
           <label>
-            <input type="checkbox" {...props("agreement")} /> Я согласен на
-            обработку данных *
+            <input type="checkbox" {...fieldProps("agreement")} /> Я согласен на обработку данных *
           </label>
           {error("agreement")}
         </div>
@@ -209,11 +182,7 @@ export function QuickOrder({ product, close, success }) {
           >
             Закрыть
           </button>
-          <button
-            className="button button--primary"
-            disabled={busy}
-            type="submit"
-          >
+          <button className="button button--primary" disabled={busy} type="submit">
             Отправить заявку
           </button>
         </div>

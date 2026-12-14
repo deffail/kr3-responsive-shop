@@ -1,37 +1,25 @@
 import React, { useState } from "react";
-import { useShop } from "../shop/store";
+import { useShop, useShopForm } from "../shop/store";
 import { prints } from "../shop/prints";
 import { PaperGuide } from "../components/PaperGuide";
 
 function Access() {
-  const { backend, email, run, ready } = useShop();
-  const [status, setStatus] = useState("");
-  const [busy, setBusy] = useState(false);
+  const { backend, email, ready } = useShop();
+  const { busy, status, submit } = useShopForm();
   if (!ready) return <p>Загрузка профиля…</p>;
   if (!backend)
     return (
-      <p>
-        Подборка сохраняется в этом браузере. Вход и регистрация доступны при
-        запуске с Go.
-      </p>
+      <p>Подборка сохраняется в этом браузере. Вход и регистрация доступны при запуске с Go.</p>
     );
   async function auth(action, body) {
-    if (busy) return;
-    setBusy(true);
-    try {
-      await run(action, body);
-      setStatus(
-        action === "logout" ? "Вы вышли из аккаунта." : "Вход выполнен.",
-      );
+    const message = action === "logout" ? "Вы вышли из аккаунта." : "Вход выполнен.";
+    if (await submit(action, body, message)) {
       requestAnimationFrame(() =>
         document.querySelector("#session-email, #account-auth input")?.focus(),
       );
-    } catch (err) {
-      setStatus(err.message);
-    } finally {
-      setBusy(false);
     }
   }
+
   return (
     <section aria-label="Доступ к аккаунту">
       {email ? (
@@ -51,61 +39,8 @@ function Access() {
         </div>
       ) : (
         <div id="account-auth" className="auth-forms">
-          {["login", "register"].map((action) => {
-            const register = action === "register";
-            return (
-              <form
-                className="checkout"
-                key={action}
-                data-auth={action}
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  auth(
-                    action,
-                    Object.fromEntries(new FormData(e.currentTarget)),
-                  );
-                }}
-              >
-                <h3>{register ? "Создать аккаунт" : "Войти"}</h3>
-                {register && (
-                  <label>
-                    Имя
-                    <input
-                      name="name"
-                      autoComplete="given-name"
-                      maxLength="60"
-                      required
-                    />
-                  </label>
-                )}
-                <label>
-                  Электронная почта
-                  <input
-                    type="email"
-                    name="email"
-                    autoComplete="username"
-                    required
-                  />
-                </label>
-                <label>
-                  {register ? "Пароль от 8 символов" : "Пароль"}
-                  <input
-                    type="password"
-                    name="password"
-                    autoComplete={
-                      register ? "new-password" : "current-password"
-                    }
-                    minLength={register ? 8 : undefined}
-                    maxLength="256"
-                    required
-                  />
-                </label>
-                <button type="submit" className="button" disabled={busy}>
-                  {register ? "Зарегистрироваться" : "Войти"}
-                </button>
-              </form>
-            );
-          })}
+          <AuthForm action="login" auth={auth} busy={busy} />
+          <AuthForm action="register" auth={auth} busy={busy} />
         </div>
       )}
       <p id="auth-status" role="status">
@@ -115,29 +50,56 @@ function Access() {
   );
 }
 
+function AuthForm({ action, auth, busy }) {
+  const register = action === "register";
+  function handleSubmit(e) {
+    e.preventDefault();
+    const fields = new FormData(e.currentTarget);
+    auth(action, Object.fromEntries(fields));
+  }
+  return (
+    <form className="checkout" data-auth={action} onSubmit={handleSubmit}>
+      <h3>{register ? "Создать аккаунт" : "Войти"}</h3>
+      {register && (
+        <label>
+          Имя
+          <input name="name" autoComplete="given-name" maxLength="60" required />
+        </label>
+      )}
+      <label>
+        Электронная почта
+        <input type="email" name="email" autoComplete="username" required />
+      </label>
+      <label>
+        {register ? "Пароль от 8 символов" : "Пароль"}
+        <input
+          type="password"
+          name="password"
+          autoComplete={register ? "new-password" : "current-password"}
+          minLength={register ? 8 : undefined}
+          maxLength="256"
+          required
+        />
+      </label>
+      <button type="submit" className="button" disabled={busy}>
+        {register ? "Зарегистрироваться" : "Войти"}
+      </button>
+    </form>
+  );
+}
+
 function Profile() {
-  const { nickname, update, ready } = useShop();
-  const [status, setStatus] = useState("");
+  const { nickname, ready } = useShop();
+  const { busy, status, setStatus, submit } = useShopForm();
   const [draft, setDraft] = useState();
-  const [busy, setBusy] = useState(false);
   async function save(text) {
-    setBusy(true);
-    try {
-      await update({ action: "nickname", text });
-      setDraft(undefined);
-      setStatus(text ? "Имя сохранено." : "Имя удалено.");
-    } catch (err) {
-      setStatus(err.message);
-    } finally {
-      setBusy(false);
-    }
+    const message = text ? "Имя сохранено." : "Имя удалено.";
+    if (await submit("collection", { action: "nickname", text }, message)) setDraft(undefined);
   }
   return (
     <section className="account-panel account-profile">
       <small>ВАШ ПРОФИЛЬ</small>
-      <h2>
-        {nickname ? "Здравствуйте, " + nickname + "!" : "Рады знакомству"}
-      </h2>
+      <h2>{nickname ? "Здравствуйте, " + nickname + "!" : "Рады знакомству"}</h2>
       <p>Имя автоматически подставится в форму заказа.</p>
       <form
         id="profile"
@@ -194,9 +156,7 @@ export function Account() {
           <a href="support.html">Панель оператора поддержки →</a>
         </p>
       )}
-      <p className="account-intro">
-        Ваши избранные постеры и заявки собраны здесь.
-      </p>
+      <p className="account-intro">Ваши избранные постеры и заявки собраны здесь.</p>
       <Access />
       <div className="account-layout">
         <Profile key={email} />
@@ -213,9 +173,7 @@ export function Account() {
                       type="button"
                       className="quick"
                       aria-label={"Убрать из избранного: " + prints[id].name}
-                      onClick={() =>
-                        update({ action: "favorite", product: id })
-                      }
+                      onClick={() => update({ action: "favorite", product: id })}
                     >
                       Убрать
                     </button>
@@ -243,8 +201,8 @@ export function Account() {
       <PaperGuide>
         <h2>Соберите свою подборку</h2>
         <p>
-          Отметьте листы в каталоге кнопкой «В избранное». Здесь удобно сравнить
-          сюжеты и вернуться к нужному перед заказом.
+          Отметьте листы в каталоге кнопкой «В избранное». Здесь удобно сравнить сюжеты и вернуться
+          к нужному перед заказом.
         </p>
         <a href="catalog.html">Выбрать постеры →</a>
       </PaperGuide>

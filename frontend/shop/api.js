@@ -5,20 +5,12 @@ export async function request(path, body, token) {
   const response = await fetch("api/" + path, {
     method: body === undefined ? "GET" : "POST",
     headers,
-    body: body === undefined ? undefined : JSON.stringify(body),
+    body: JSON.stringify(body),
     cache: "no-store",
   });
-  const result = response.headers
-    .get("content-type")
-    ?.includes("application/json")
-    ? await response.json()
-    : null;
+  const result = await response.json().catch(() => null);
   if (!response.ok || result === null) {
-    const error = new Error(
-      result?.error || "Сервис недоступен. Попробуйте ещё раз.",
-    );
-    error.status = response.status;
-    throw error;
+    throw new Error(result?.error || "Сервис недоступен. Попробуйте ещё раз.");
   }
   return result;
 }
