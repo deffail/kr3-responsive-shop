@@ -108,37 +108,3 @@ export function ShopProvider({ children }) {
     </Shop.Provider>
   );
 }
-
-export function Actions({ product, children }) {
-  const { cart, favorites, update } = useShop();
-  const { id, name } = product;
-  const qty = cart[id] || 0,
-    fav = favorites.includes(id);
-  const addLabel = qty ? "В корзине · " + qty : "В корзину";
-  const favLabel = fav ? "В избранном ✓" : "В избранное";
-  return (
-    <div className="actions">
-      <button
-        className="quick"
-        type="button"
-        data-add={id}
-        disabled={qty >= 20}
-        aria-label={addLabel + ": " + name}
-        onClick={() => update({ action: "cart", product: id, delta: 1 })}
-      >
-        {addLabel}
-      </button>
-      <button
-        className="quick"
-        type="button"
-        data-fav={id}
-        aria-pressed={fav}
-        aria-label={favLabel + ": " + name}
-        onClick={() => update({ action: "favorite", product: id })}
-      >
-        {favLabel}
-      </button>
-      {children}
-    </div>
-  );
-}

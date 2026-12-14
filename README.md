@@ -8,7 +8,9 @@
 
 Запустите `docker compose up --build -d` для полной версии или откройте `docs/index.html` для статического просмотра. [Инструкция по запуску](BACKEND.md). Для отображения карты нужен интернет.
 
-Исходники интерфейса на React и React DOM находятся в `frontend/`. После правок выполните `npm ci` и `npm run build`. Готовые страницы в `docs/` используются и в Docker, и на GitHub Pages.
+React DOM подключается в [main.jsx](frontend/main.jsx), а [App.jsx](frontend/App.jsx) выбирает страницу. В `frontend/pages/` находятся страницы, в `frontend/components/` — общие компоненты, в `frontend/shop/` — товары, состояние магазина и запросы к Go.
+
+Перед первой сборкой выполните `npm ci`. После правок запустите `npm run build`. [render.jsx](frontend/render.jsx) создаёт HTML для Docker и GitHub Pages. Файлы `docs/*.html` и `docs/js/react/app.js` обновляются автоматически.
 
 ## Практическая работа №13
 

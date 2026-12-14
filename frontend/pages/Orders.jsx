@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
-import { prints, money } from "./prints";
-import { useShop } from "./store";
-import { PrintLink } from "./catalog";
-import { CartGuide, OrderGuide } from "./info";
+import { prints, money } from "../shop/prints";
+import { useShop } from "../shop/store";
+import { PrintLink } from "../components/ProductCards";
+import { PaperGuide } from "../components/PaperGuide";
 
 function Delivery() {
   const { nickname, email } = useShop();
@@ -138,7 +138,14 @@ export function Order() {
       <p role="status" id="receipt">
         {status}
       </p>
-      <OrderGuide />
+      <PaperGuide>
+        <h2>Подберите пару к постеру</h2>
+        <p>
+          Для композиции из двух листов выберите работы одинакового формата. В
+          корзине можно оформить несколько сюжетов одной заявкой.
+        </p>
+        <a href="catalog.html">Посмотреть всю серию →</a>
+      </PaperGuide>
     </>
   );
 }
@@ -255,7 +262,14 @@ export function Cart() {
           </div>
         </section>
       )}
-      <CartGuide />
+      <PaperGuide>
+        <h2>Перед оформлением</h2>
+        <p>
+          Проверьте количество экземпляров каждого листа. Если экземпляр один,
+          нажатие «−» удалит постер из корзины.
+        </p>
+        <a href="order.html">Оформить один лист отдельно →</a>
+      </PaperGuide>
     </>
   );
 }

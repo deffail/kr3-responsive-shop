@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useShop } from "./store";
-import { request } from "./api";
-import { ThemeToggle } from "./theme";
+import { useShop } from "../shop/store";
+import { request } from "../shop/api";
+import { ThemeToggle } from "./ThemeToggle";
 
 function useMessages(path, enabled, token) {
   const [data, setData] = useState(null);

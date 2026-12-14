@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import { useShop } from "./store";
-import { prints } from "./prints";
-import { AccountGuide } from "./info";
+import { useShop } from "../shop/store";
+import { prints } from "../shop/prints";
+import { PaperGuide } from "../components/PaperGuide";
 
 function Access() {
   const { backend, email, run, ready } = useShop();
@@ -240,7 +240,14 @@ export function Account() {
           </section>
         </div>
       </div>
-      <AccountGuide />
+      <PaperGuide>
+        <h2>Соберите свою подборку</h2>
+        <p>
+          Отметьте листы в каталоге кнопкой «В избранное». Здесь удобно сравнить
+          сюжеты и вернуться к нужному перед заказом.
+        </p>
+        <a href="catalog.html">Выбрать постеры →</a>
+      </PaperGuide>
     </>
   );
 }

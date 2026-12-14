@@ -39,5 +39,18 @@ for (const asset of [
 ])
   hash.update(readFileSync("docs/" + asset, "utf8").replaceAll("\r\n", "\n"));
 const pages = renderPages(hash.digest("hex").slice(0, 10));
-for (const [page, html] of pages) writeFileSync("docs/" + page + ".html", html);
+for (const { file, html } of pages) writeFileSync("docs/" + file, html);
+const urls = pages
+  .filter((page) => page.canonical)
+  .map(({ canonical }) => `  <url><loc>${canonical}</loc></url>`);
+writeFileSync(
+  "docs/sitemap.xml",
+  [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...urls,
+    "</urlset>",
+    "",
+  ].join("\n"),
+);
 console.log("Страниц собрано:", pages.length);

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useShop } from "./store";
+import { useShop } from "../shop/store";
 
 function validate(field) {
   if (field.validity.valueMissing)

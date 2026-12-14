@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { prints } from "./prints";
+import { prints } from "../shop/prints";
 
 const pairs = [
   [9, "Синие волны и тёплый круг солнца"],
