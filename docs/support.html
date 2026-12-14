@@ -1,47 +1,19 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Поддержка · Оттиск</title>
-  <script src="js/theme.js"></script>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css?v=14">
-  <link rel="stylesheet" href="css/features.css?v=3">
-  <link rel="stylesheet" href="css/support-desk.css">
-  <script defer src="js/backend-mode.js?v=1"></script>
-  <script defer src="js/api.js?v=2"></script>
-  <script defer src="js/support-desk.js?v=6"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поддержка · Оттиск</title>
+<meta name="robots" content="noindex">
+<script src="js/theme.js?v=2"></script>
+<link rel="stylesheet" href="css/style.css?v=a3b20e15b9">
+<link rel="stylesheet" href="css/responsive.css?v=a3b20e15b9">
+<link rel="stylesheet" href="css/features.css?v=a3b20e15b9">
+<link rel="stylesheet" href="css/support-desk.css?v=a3b20e15b9">
+<script defer src="js/backend-mode.js?v=1"></script>
+<script defer src="js/react/app.js?v=a3b20e15b9"></script>
 </head>
-<body>
-  <main class="wrap support-desk">
-    <header class="support-desk__header">
-      <nav aria-label="Навигация панели"><a href="account.html">← В личный кабинет</a> <a href="index.html">В магазин</a></nav>
-      <button class="theme-toggle" type="button" aria-label="Включить тёмную тему" title="Сменить тему"><span aria-hidden="true">☾</span></button>
-    </header>
-    <h1>Панель поддержки</h1>
-    <form id="support-login" class="checkout" hidden>
-      <label>Ключ оператора<input type="password" name="token" autocomplete="off" required></label>
-      <label class="preview-toggle"><input type="checkbox" name="show-key"> Показать ключ</label>
-      <button class="button">Открыть панель</button>
-    </form>
-    <p id="support-status" role="status"></p>
-    <div class="support-desk__workspace" id="support-workspace" hidden>
-      <aside class="support-desk__threads">
-        <label for="support-threads">Диалоги</label>
-        <select id="support-threads" disabled><option>Выбрать диалог</option></select>
-      </aside>
-      <section class="support-desk__chat" aria-labelledby="support-conversation">
-        <h2 id="support-conversation">Переписка</h2>
-        <p id="support-empty">Выберите диалог, чтобы прочитать сообщения.</p>
-        <div class="chat-messages" id="support-log" role="log" aria-label="Сообщения" tabindex="0" hidden></div>
-        <form id="support-reply" class="support-desk__reply" hidden>
-          <label>Ответ<textarea name="message" rows="2" required maxlength="500" placeholder="Напишите ответ…" aria-describedby="support-reply-hint"></textarea><small id="support-reply-hint">Enter — отправить, Shift + Enter — новая строка</small></label>
-          <button class="button">Отправить</button>
-        </form>
-      </section>
-    </div>
-  </main>
+<body id="top" class="page-support">
+<div id="root" data-page="support"><main class="wrap support-desk"><header class="support-desk__header"><nav aria-label="Навигация панели"><a href="account.html">← В личный кабинет</a> <a href="index.html">В магазин</a></nav><button class="theme-toggle" type="button" title="Сменить тему" aria-label="Включить тёмную тему"><span aria-hidden="true">☾</span></button></header><h1>Панель поддержки</h1><p id="support-status" role="status"></p></main></div>
 </body>
 </html>

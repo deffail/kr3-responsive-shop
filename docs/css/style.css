@@ -38,7 +38,7 @@ textarea {
   width: min(1240px, calc(100% - 40px));
   margin-inline: auto;
 }
-body > header,
+#root > header,
 footer {
   border-block: 1px solid var(--line);
 }

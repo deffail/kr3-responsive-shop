@@ -67,18 +67,23 @@ html:has(.wall-preview[open]) { overflow: hidden; }
   background-color: var(--wall, #dac0a0);
   background-image: linear-gradient(122deg, #fff5, transparent 56%, #0001);
 }
-.preview-frame {
-  position: relative;
-  z-index: 1;
-  width: min(36%, 230px, 26dvh);
-  aspect-ratio: 297 / 420;
-  margin-bottom: 12%;
-  padding: 2px;
-  border: 5px solid #413126;
-  background: #faf7ed;
-  box-shadow: 5px 12px 25px #211a1645, inset 0 0 0 1px #0002;
+.preview-gallery { position: absolute; inset: 5% 3% 42%; display: flex; justify-content: center; align-items: center; gap: 5%; }
+.preview-room[data-decor="false"] .preview-gallery { inset-block: 12%; }
+.preview-frame { display: grid; align-items: center; min-width: 0; height: 100%; max-width: 43%; aspect-ratio: 297 / 420; background: #f7efdc; border: 4px solid #413126; box-shadow: 5px 12px 25px #211a1645; }
+.preview-frame[data-format="A4"] { height: 78%; }
+.preview-frame svg { display: block; width: 100%; height: 100%; }
+.preview-frame .vector-print { height: auto; aspect-ratio: 510 / 516; }
+.print-pair { display: inline-block; padding: 10px 0; margin-inline-start: 8px; }
+.support-launch svg { display: none; }
+.account-profile h2, #reviews li, #history li { overflow-wrap: anywhere; }
+.support-desk__threads .quick { margin-top: 16px; }
+@media (max-width: 767px) {
+  .support-launch { width: 44px; padding: 0; display: grid; place-items: center; }
+  .support-launch svg { display: block; }
+  .support-launch span { display: none; }
+  .preview-swatch__chip { overflow-wrap: anywhere; }
+  .reviews-carousel__controls { gap: 8px; flex-wrap: wrap; }
 }
-.preview-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .preview-decor {
   position: absolute;
   inset: 0;
@@ -94,7 +99,7 @@ html:has(.wall-preview[open]) { overflow: hidden; }
   bottom: 100%;
   right: 15%;
   width: clamp(18px, 3vw, 30px);
-  height: clamp(25px, 5vw, 46px);
+  height: min(45%, 40px);
   border-radius: 28% 28% 42% 42%;
   background: linear-gradient(110deg, #fae3c2, #c49a78);
 }

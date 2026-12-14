@@ -95,7 +95,7 @@ body.page-index {
 main.wrap {
   flex: 1;
 }
-body > header {
+#root > header {
   position: sticky;
   top: 0;
   z-index: 4;
