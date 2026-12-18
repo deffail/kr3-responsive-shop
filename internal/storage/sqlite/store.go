@@ -16,6 +16,7 @@ import (
 	"ottisk/internal/model"
 )
 
+//go:embed schema.sql
 var schema string
 
 type Store struct {
